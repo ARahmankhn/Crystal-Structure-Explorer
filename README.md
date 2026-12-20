@@ -1,8 +1,8 @@
 # AlloyPhase | Crystal Structure Explorer
 
 A Streamlit materials laboratory developed from the Crystal Structure Explorer scaffold.
-This first development milestone implements real CALPHAD equilibrium calculations and
-crystal analysis; it does **not** yet perform DFT or machine-learning interatomic-potential simulations.
+Version 0.2 implements CALPHAD equilibrium, crystal analysis and atomistic
+formation-energy/phase-stability screening using MACE, CHGNet and Quantum ESPRESSO.
 
 ## Run locally
 
@@ -45,6 +45,43 @@ rotatable Cartesian unit cell; export CIF or site CSV. Reported crystallographic
 symmetry is inferred at the selected numerical tolerance. Partial occupancy is
 shown as a site species mixture, not converted to an explicit atomistic configuration.
 
+## Atomistic phase stability (v0.2)
+
+Select **Atomistic phase stability** in the sidebar. Choose two supported metals,
+candidate prototypes, compositions, optional ordered CIFs, a calculator and
+relaxation settings. The program creates pure endmembers and alloy configurations,
+evaluates energies/forces/stress and computes a model-specific sampled 0 K hull.
+Select the same candidate set and relaxation settings for another model to
+compare independent formation-energy hulls. Download the energy table, hull,
+provenance and initial/final structures together.
+
+### Install optional ML interatomic potentials
+
+Use Python 3.12 and a virtual environment. On a CPU-only machine install the
+compatible CPU PyTorch wheel first:
+
+```bash
+python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements-mlip.txt
+```
+
+For a GPU, use the official PyTorch installation selector for a compatible CUDA
+build of 2.7.1 before installing requirements-mlip.txt. MACE and CHGNet may also
+be installed separately using requirements-mace.txt and requirements-chgnet.txt.
+No model weights are committed. MACE uses its official checkpoint cache/download,
+while CHGNet loads packaged checkpoints. Only use trusted model files.
+
+### DFT calculations
+
+Install Quantum ESPRESSO separately (Linux/WSL or an HPC node recommended).
+Configure the operator-owned executable and UPF paths. See
+[atomistic workflow instructions](docs/atomistic-workflow.md) for setup,
+convergence and the CLI. PBE and PBEsol are supported; use pseudopotentials
+appropriate to the selected functional. Do not reuse inconsistent energies.
+
+The atomistic engine is not a finite-temperature phase-diagram predictor.
+See [scientific assumptions and verification](docs/atomistic-workflow.md).
+
 ## Verification
 
 ```bash
@@ -69,3 +106,10 @@ for the DFT/MLIP integration sequence.
 - `data/`: original demonstration inputs; no commercial thermodynamic databases
 - `tests/`: scientific regression and UI smoke tests
 - `docs/`: algorithm assumptions, validation criteria and research roadmap
+
+### Actual v0.2 smoke benchmarks
+
+See [relaxed FCC MACE/CHGNet outputs](data/benchmarks/cuni_mlip/) and
+[three-engine fixed-geometry integration test](data/benchmarks/cuni_compact_single_point/).
+These are actual computation records, **not** experimentally or numerically
+convergence-validated reference phase diagrams.

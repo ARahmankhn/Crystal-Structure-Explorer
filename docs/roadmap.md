@@ -6,24 +6,24 @@ Validated software execution of TDB-based Gibbs minimisation, phase-vertex expor
 model provenance and crystal exploration. The Cu–Ni ideal model is a numerical
 verification fixture only. Experimental reference validation remains outstanding.
 
-## Milestone 2 — atomistic screening
+## Milestone 2 — atomistic screening (implemented in v0.2)
 
 - Implement a modular ASE calculator interface with explicit model ID/version,
   supported element set, checkpoint licence and energy-reference convention.
-- Generate FCC/BCC/HCP, ordered prototypes and disordered SQS configurations.
-- Add MACE and CHGNet as optional backends in separate dependency environments;
+- Implemented FCC/BCC/HCP, ordered B2/L12/L10, seeded random substitution and custom CIFs. True SQS generation and more prototypes remain future work.
+- Implemented MACE and CHGNet as optional backends with pinned dependencies;
   calculate total energy, atomic forces and stress; relax cells/positions.
 - Carry input/output structures, composition, convergence, energy per atom,
   elemental reference energies and computational provenance with each result.
 - Compute formation energies and lower convex hulls, always separating distinct
   models and preserving energy units. Hulls describe 0 K candidate stability.
-- Compare locally computed and independently sourced DFT reference energies.
+- Compare independently calculated formation-energy hulls for identical candidate sets. Independent DFT/experimental convergence benchmarks remain needed.
 
-## Milestone 3 — DFT
+## Milestone 3 — DFT (initial local/CLI adapter implemented)
 
 Use ASE plus Quantum ESPRESSO with compatible pseudopotentials, explicit
 exchange-correlation functional, k-point and cutoff convergence, and magnetic
-configuration choices. Queue remote/HPC jobs, do not execute DFT in a web request.
+configuration choices. A local/CLI adapter is available, including input/output provenance and SCF completion checks. For large calculations run the CLI within an HPC allocation. A production queue and remote worker APIs remain future work.
 Import existing outputs with consistent reference conventions before attempting
 a model comparison. VASP can be optional for users with a valid licence.
 

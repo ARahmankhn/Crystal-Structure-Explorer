@@ -1,0 +1,3 @@
+-r requirements.txt
+torch==2.7.1
+chgnet==0.4.2

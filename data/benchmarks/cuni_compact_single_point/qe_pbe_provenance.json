@@ -1,0 +1,108 @@
+{
+  "run_id": "5344d683a3f54aaab2b35a997b684555",
+  "elements": [
+    "Cu",
+    "Ni"
+  ],
+  "model": {
+    "engine": "DFT (Quantum ESPRESSO)",
+    "model": "PBE",
+    "device": "cpu",
+    "ase_version": "3.30.0",
+    "qe_version": "6.7MaX",
+    "pseudopotentials": {
+      "Cu": {
+        "file": "Cu.pbe-dn-kjpaw_psl.1.0.0.UPF",
+        "sha256": "d5c3e400eec67b06b8ed9e96952798903d6b1ca4feaad2acaf36bd1d830f4e48",
+        "upf_header": {
+          "element": "Cu",
+          "functional": " SLA  PW   PBX  PBC",
+          "pseudo_type": "PAW",
+          "wfc_cutoff": "4.466409260079e1",
+          "rho_cutoff": "2.358753521657e2"
+        }
+      },
+      "Ni": {
+        "file": "Ni.pbe-spn-kjpaw_psl.1.0.0.UPF",
+        "sha256": "f06a3d4b3c29540dd0455c0e4dc99a7021cd5ba36458bc0e13ab9cd3a27efc5a",
+        "upf_header": {
+          "element": "Ni",
+          "functional": " SLA  PW   PBX  PBC",
+          "pseudo_type": "PAW",
+          "wfc_cutoff": "7.464262742512e1",
+          "rho_cutoff": "4.758139515866e2"
+        }
+      }
+    },
+    "input_data": {
+      "control": {
+        "calculation": "scf",
+        "tstress": true,
+        "tprnfor": true,
+        "disk_io": "none",
+        "outdir": "./scratch",
+        "prefix": "alloyphase"
+      },
+      "system": {
+        "ecutwfc": 80,
+        "ecutrho": 520,
+        "input_dft": "PBE",
+        "occupations": "smearing",
+        "smearing": "mv",
+        "degauss": 0.02,
+        "nspin": 2
+      },
+      "electrons": {
+        "conv_thr": 1e-06,
+        "electron_maxstep": 200,
+        "mixing_beta": 0.3
+      }
+    },
+    "kspacing_A_inverse": 0.45,
+    "spin": true,
+    "initial_spin_polarization_fraction": {
+      "Cu": 0.0,
+      "Ni": 0.3
+    },
+    "pseudopotential_xc_acknowledged_by_user": true
+  },
+  "model_settings": {
+    "engine": "DFT (Quantum ESPRESSO)",
+    "model": "PBE",
+    "device": "cpu",
+    "ecutwfc_Ry": 80,
+    "ecutrho_Ry": 520,
+    "kspacing": 0.45,
+    "degauss_Ry": 0.02,
+    "conv_thr_Ry": 1e-06,
+    "spin": true,
+    "spin_A": 0.0,
+    "spin_B": 0.3,
+    "pseudopotentials_acknowledged": true,
+    "mixing_beta": 0.3
+  },
+  "relaxation": {
+    "mode": "single-point",
+    "fmax_eV_A": 0.05,
+    "stress_tol_eV_A3": 0.01,
+    "max_steps": 120
+  },
+  "reference_states": {
+    "A": {
+      "candidate": "FCC-Cu",
+      "energy_eV_atom": -2897.194001353737
+    },
+    "B": {
+      "candidate": "FCC-Ni",
+      "energy_eV_atom": -5836.760084465599
+    }
+  },
+  "all_candidates_eligible": true,
+  "hull_classification": "sampled candidate set only",
+  "energy_units": "eV/atom; independent model reference",
+  "temperature_K": 0,
+  "pressure_assumption": "nominal zero external pressure only for cell+positions",
+  "candidate_count": 3,
+  "eligible_count": 3,
+  "calculation_scope": "electronic potential-energy screening; no entropy or zero-point vibrational correction"
+}

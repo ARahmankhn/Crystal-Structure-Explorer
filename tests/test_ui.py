@@ -27,3 +27,42 @@ def test_calculate_demo():
     next(button for button in app.button if button.label == "Map phase boundaries").click().run(timeout=90)
     assert not app.exception
     assert not app.error
+
+
+def test_atomistic_workflow_configuration():
+    app = AppTest.from_file(APP,default_timeout=60).run()
+    app.sidebar.radio[0].set_value("Atomistic phase stability").run()
+    assert not app.exception
+    assert any(button.label=="Calculate formation energies and sampled hull" for button in app.button)
+    next(s for s in app.selectbox if s.label=="Calculation engine").set_value("CHGNet").run()
+    assert not app.exception
+    assert next(s for s in app.selectbox if s.label=="Checkpoint / exchange-correlation functional").value=="0.3.0"
+    next(s for s in app.selectbox if s.label=="Calculation engine").set_value("DFT (Quantum ESPRESSO)").run()
+    assert not app.exception
+    assert next(button for button in app.button if button.label=="Calculate formation energies and sampled hull").disabled
+
+
+def test_real_atomistic_ui_comparison(monkeypatch, tmp_path):
+    import os
+    import pytest
+    if os.getenv("RUN_MLIP_SMOKE")!="1":
+        pytest.skip("Opt-in official checkpoint/runtime test")
+    import torch
+    torch.set_num_threads(1)
+    import components.atomistic as module
+    # Redirect only run artifacts, not calculators or the scientific workflow.
+    monkeypatch.setattr(module,"ROOT",tmp_path)
+    app=AppTest.from_file(APP,default_timeout=120).run()
+    app.sidebar.radio[0].set_value("Atomistic phase stability").run()
+    next(s for s in app.multiselect if s.label=="Disordered solid-solution prototypes").set_value(["FCC"])
+    next(s for s in app.multiselect if s.label=="Target compositions (B at.%)").set_value([50.])
+    next(s for s in app.checkbox if s.label.startswith("Include B2")).uncheck()
+    next(b for b in app.button if b.label.startswith("Calculate formation energies")).click().run(timeout=120)
+    assert not app.exception and not app.error
+    assert next(m for m in app.metric if m.label=="Eligible energies").value=="3"
+    next(s for s in app.selectbox if s.label=="Calculation engine").set_value("CHGNet").run()
+    next(b for b in app.button if b.label.startswith("Calculate formation energies")).click().run(timeout=120)
+    assert not app.exception and not app.error
+    assert next(m for m in app.metric if m.label=="Eligible energies").value=="3"
+    assert any("Compare independent model predictions" in h.value for h in app.subheader)
+    assert len(app.get("plotly_chart"))==2

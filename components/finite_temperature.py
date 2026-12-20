@@ -243,11 +243,70 @@ def phase_panel():
 def render_finite_temperature():
     st.title("Finite-temperature thermodynamics")
     st.caption("Phonopy · ICET / mchammer · LAMMPS / Calphy · free-energy equilibrium")
-    work=st.radio("Workflow",["Phase map","Harmonic phonons","Configurational Monte Carlo","Absolute free energy"],horizontal=True)
+    work=st.radio("Workflow",["Phase map","Harmonic phonons","Configurational Monte Carlo","Absolute free energy","Quasi-harmonic approximation","MACE–LAMMPS MD"],horizontal=True)
     try:
         if work=="Phase map": phase_panel()
         else:
             a,b=elements()
-            {"Harmonic phonons":phonon_panel,"Configurational Monte Carlo":ce_panel,"Absolute free energy":calphy_panel}[work](a,b)
+            {"Harmonic phonons":phonon_panel,"Configurational Monte Carlo":ce_panel,"Absolute free energy":calphy_panel,"Quasi-harmonic approximation":qha_panel,"MACE–LAMMPS MD":mace_md_panel}[work](a,b)
     except Exception as exc:
         st.error(f"Calculation not completed: {type(exc).__name__}: {exc}")
+
+def qha_panel(a,b):
+    from utils.thermodynamics.qha import qha_free_energy
+    st.subheader("Quasi-harmonic approximation")
+    st.info("Ordered solids: compute static + harmonic energies across cell volumes, minimize F + PV and estimate volumetric expansion and bulk modulus.")
+    atoms=structure(a,b,"qha"); phase=st.text_input("Phase name","FCC_A1")
+    model=model_settings(); ts=temp_range(0)
+    c,d,e=st.columns(3)
+    lower=c.number_input("Minimum V/V0",.75,.99,.92)
+    upper=d.number_input("Maximum V/V0",1.01,1.30,1.12)
+    count=e.selectbox("Volume samples",[5,7,9,11,13,15],index=1)
+    c,d,e=st.columns(3)
+    pressure=c.number_input("Pressure (bar)",value=1.01325,format="%.8f")
+    repeat=d.selectbox("Supercell repeat",[1,2,3],index=1)
+    mesh=e.number_input("q-mesh per axis",2,30,8)
+    relax=st.checkbox("Relax internal coordinates at each fixed volume",value=True)
+    if st.button("Calculate quasi-harmonic Gibbs energies",disabled=atoms is None or not phase.strip()):
+        with st.spinner("Computing volume-dependent phonons…"):
+            remember("thermal_qha",qha_free_energy(a,b,phase,atoms,model,ts,ROOT,pressure,np.linspace(lower,upper,count),repeat,mesh,relax_positions=relax,progress=progress_report()))
+    result_view("thermal_qha")
+    if "thermal_qha" in st.session_state:
+        table,_,path=st.session_state.thermal_qha
+        st.line_chart(table.set_index("temperature_K")[["equilibrium_volume_A3_atom"]])
+        st.line_chart(table.set_index("temperature_K")[["bulk_modulus_GPa"]])
+        st.download_button("Download volume-dependent phonon samples",(path/"volume_samples.csv").read_bytes(),"volume_samples.csv")
+
+def mace_md_panel(a,b):
+    from utils.thermodynamics.mace_lammps import run_mace_md,stage_native_mace
+    st.subheader("MACE–LAMMPS molecular dynamics")
+    st.warning("Pilot trajectories, not absolute free energies. Single-rank callback transfers real energies, forces and stress; native pair-style jobs are staged separately.")
+    atoms=structure(a,b,"mace_md")
+    checkpoint=st.selectbox("MACE checkpoint",MACE_MODELS)
+    device=st.radio("Device",["cpu","cuda"],horizontal=True,key="mace_md_device")
+    c,d,e=st.columns(3)
+    t=c.number_input("Temperature (K)",1.,5000.,600.)
+    steps=d.number_input("MD steps",1,100000,100)
+    repeat=e.number_input("Structure repeat per axis",1,8,2)
+    c,d,e=st.columns(3)
+    ensemble=c.selectbox("Ensemble",["NVE","NVT","NPT"],index=1)
+    dt=d.number_input("Time step (ps)",.00005,.005,.001,format="%.5f")
+    pressure=e.number_input("Pressure (bar)",value=1.01325)
+    if st.button("Run MACE-driven LAMMPS trajectory",disabled=atoms is None):
+        with st.spinner("Running MACE force callbacks…"):
+            st.session_state.thermal_mace_md=run_mace_md(a,b,atoms.repeat((repeat,)*3),ModelSpec("MACE",checkpoint,device=device),ROOT,t,steps,dt,ensemble,pressure,sample_interval=min(10,steps),progress=progress_report())
+    if "thermal_mace_md" in st.session_state:
+        table,meta,path=st.session_state.thermal_mace_md
+        st.json(meta["initial_coupling_check"]); st.dataframe(table)
+        st.line_chart(table.set_index("time_ps")[["total_eV_atom","potential_eV_atom","kinetic_eV_atom"]])
+        st.download_button("Download MD trajectory CSV",table.to_csv(index=False),"trajectory.csv")
+        st.download_button("Download MD provenance",json.dumps(meta,indent=2),"provenance.json")
+    mode=st.selectbox("Native plugin target",["mace","mliap"])
+    st.caption("Operator must configure ALLOYPHASE_MACE_LAMMPS_MODEL and a compatible compiled LAMMPS. Native execution is not verified by staging.")
+    if st.button("Stage native MACE input",disabled=atoms is None):
+        st.session_state.native_mace=stage_native_mace(a,b,atoms.repeat((repeat,)*3),ROOT,t,steps,mode)
+    if "native_mace" in st.session_state:
+        path=st.session_state.native_mace
+        st.caption(f"Native job directory: {path}")
+        for file in ("in.mace","structure.data","provenance.json"):
+            st.download_button(f"Download {file}",(path/file).read_bytes(),file,key="native_"+file)

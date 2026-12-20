@@ -5,6 +5,7 @@ from components.results import display_results
 from components.phase_diagram import render_binary
 from components.atomistic import render_atomistic
 from components.finite_temperature import render_finite_temperature
+from components.assessment import render_assessment
 
 st.set_page_config(page_title="AlloyPhase | Materials Laboratory",page_icon="⚛",layout="wide")
 page = render_sidebar()
@@ -16,6 +17,8 @@ elif page == "Atomistic phase stability":
     render_atomistic()
 elif page == "Finite-temperature thermodynamics":
     render_finite_temperature()
+elif page == "Thermodynamic assessment":
+    render_assessment()
 else:
     st.title("Research roadmap")
     st.write("Current release: thermodynamic equilibrium solver, crystal analysis, atomistic phase-stability screening and finite-temperature free-energy workflows.")
@@ -28,9 +31,10 @@ else:
 | Atomistic formation energy and convex hull | Implemented |
 | Phonopy harmonic solids, ICET configurational Monte Carlo, LAMMPS/Calphy integration | Implemented (optional engines; convergence required) |
 | Sampled finite-temperature Gibbs phase map | Implemented (compatible free-energy input required) |
-| CALPHAD parameter fitting and TDB export | Planned |
-| Cross-model and experimental validation | Planned |
+| Isotropic QHA and MACE-driven LAMMPS pilots | Implemented |
+| CALPHAD Redlich–Kister fitting and TDB export | Implemented |
+| ESPEI calibration, holdout experimental validation and conditional UQ | Implemented; assessment remains incomplete |
 
 DFT and MLIPs calculate energies, forces and stresses; they do not by themselves yield finite-temperature phase equilibria.
-Atomistic adapters generate consistently referenced energies. Finite-temperature modules provide constrained screening or absolute free energies; comprehensive model and experimental validation remain future work.
+Atomistic adapters generate consistently referenced energies. Finite-temperature modules provide constrained screening or absolute free energies; comprehensive assessed models and convergence across independent experiments remain future work.
 """)

@@ -1,0 +1,25 @@
+{
+  "map_coefficients_eV_atom": [
+    -4.100055522076341,
+    8.12299270136485e-05,
+    -5.729931659530954,
+    -7.942612119822163e-05,
+    0.01948980701293508,
+    0.00067509482697031,
+    0.0013903930585976616,
+    -0.0012063963764247536,
+    -3.9650058484502475,
+    -0.20008261108982772,
+    -5.548148789637594,
+    -0.20901518815961817,
+    0.04107030672074819,
+    -0.0010682879086081631,
+    -0.00031896833646983164,
+    0.001534852847744397
+  ],
+  "chains": 4,
+  "post_burn_iterations": 10,
+  "finite_states": 40,
+  "fraction_steps_changed": 0.8055555555555556,
+  "warning": "Short chains/acceptance are not evidence of convergence. Inspect trace, mixing and autocorrelation; intervals exclude model discrepancy."
+}

@@ -82,3 +82,23 @@ def test_finite_temperature_ui():
     for name in ("Harmonic phonons","Configurational Monte Carlo","Absolute free energy"):
         next(r for r in app.radio if r.label=="Workflow").set_value(name).run()
         assert not app.exception and not app.error
+
+def test_assessment_workspace(monkeypatch,tmp_path):
+    import components.assessment as module
+    monkeypatch.setattr(module,"ROOT",tmp_path)
+    app=AppTest.from_file(APP,default_timeout=90).run()
+    app.sidebar.radio[0].set_value("Thermodynamic assessment").run()
+    next(b for b in app.button if b.label=="Fit Gibbs-energy model").click().run()
+    assert not app.exception and not app.error
+    next(b for b in app.button if b.label=="Calculate fitted phase diagram").click().run(timeout=90)
+    assert not app.exception and not app.error and app.get("plotly_chart")
+    next(r for r in app.radio if r.label=="Assessment workflow").set_value("Experimental validation").run()
+    next(b for b in app.button if b.label=="Validate independent observations").click().run()
+    assert not app.exception and not app.error and app.get("plotly_chart")
+    next(r for r in app.radio if r.label=="Assessment workflow").set_value("Uncertainty phase bands").run()
+    next(b for b in app.button if b.label=="Calculate uncertainty bands").click().run()
+    assert not app.exception and not app.error and app.get("plotly_chart")
+    app.sidebar.radio[0].set_value("Finite-temperature thermodynamics").run()
+    for work in ("Quasi-harmonic approximation","MACE–LAMMPS MD"):
+        next(r for r in app.radio if r.label=="Workflow").set_value(work).run()
+        assert not app.exception and not app.error

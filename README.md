@@ -1,8 +1,9 @@
 # AlloyPhase | Crystal Structure Explorer
 
 A Streamlit materials laboratory developed from the Crystal Structure Explorer scaffold.
-Version 0.3 extends CALPHAD and atomistic phase stability with real finite-temperature
-Phonopy, ICET/Monte Carlo, LAMMPS/Calphy and sampled binary phase-equilibrium workflows.
+Version 0.4 adds quasi-harmonic Gibbs energies, MACE-driven LAMMPS, CALPHAD fitting,
+TDB export, native ESPEI calibration, experimental validation and uncertainty
+propagation to the existing v0.3 finite-temperature workflows.
 
 ## Run locally
 
@@ -32,8 +33,8 @@ Open http://localhost:8501. No account, API key or GPU is needed for the basic C
 
 The database's Gibbs energy model determines the result. The bundled Cu–Ni TDB is
 an original ideal-solution educational model using rounded illustrative melting
-parameters, not a literature assessment. No real Cu–Ni phase diagram has been
-validated against experimental data in this release. Other binary systems require
+parameters, not a literature assessment. The separate v0.4 assessment workspace demonstrates comparison against
+published Cu–Ni observations, but the bundled educational database is not validated. Other binary systems require
 a compatible, trusted thermodynamic database. The solver cannot predict arbitrary
 element pairs from elemental identities alone.
 
@@ -131,3 +132,19 @@ See [relaxed FCC MACE/CHGNet outputs](data/benchmarks/cuni_mlip/) and
 [three-engine fixed-geometry integration test](data/benchmarks/cuni_compact_single_point/).
 These are actual computation records, **not** experimentally or numerically
 convergence-validated reference phase diagrams.
+
+## Thermodynamic assessment (v0.4)
+
+Choose **Finite-temperature thermodynamics** for QHA and MACE–LAMMPS MD,
+and **Thermodynamic assessment** to fit complete Gibbs-energy samples and
+export a pycalphad-readable TDB, stage or execute native ESPEI, score
+experimental holdouts and propagate parameter uncertainties into phase
+boundary bands. Install optional requirements-assessment.txt and
+requirements-mace-lammps.txt (plus Phonopy and trusted model weights).
+
+See the [v0.4 guide](docs/assessment-workflow.md) for commands and assumptions,
+[experimental data sources](data/experimental/README.md), and
+[actual pilot artifacts](data/benchmarks/cuni_v04/README.md).
+The synthetic Gibbs fixture is not DFT/MLIP-derived or a literature-assessed
+Cu–Ni database; no production-grade assessment or MACE thermodynamic
+integration is claimed. Native MACE LAMMPS plugins are staged, not executed.

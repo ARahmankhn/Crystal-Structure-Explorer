@@ -1,0 +1,30 @@
+{
+  "model": {
+    "engine": "MACE",
+    "model": "small",
+    "device": "cpu",
+    "ase_version": "3.30.0",
+    "package_version": "0.3.17",
+    "checkpoint_tensor_sha256": "3b29809866ad4e04f474011a955a73618a5f2c8a3ce66619fee216f1f495ac1c",
+    "dtype": "float64",
+    "dispersion": false,
+    "torch_version": "2.7.1+cpu"
+  },
+  "reference_id": "e9a4e647f070e0395638a34dbc7d60da6681d834670cd39270991069d4fcdf03",
+  "lammps_version": 20250722,
+  "coupling": "single rank fix external + ASE MACE",
+  "ensemble": "NVE",
+  "target_temperature_K": 600.0,
+  "target_pressure_bar": null,
+  "steps": 20,
+  "sample_interval": 5,
+  "timestep_ps": 0.001,
+  "seed": 42,
+  "n_atoms": 8,
+  "initial_coupling_check": {
+    "energy_error_eV_atom": 0.0,
+    "max_force_error_eV_A": 0.0,
+    "max_virial_pressure_error_bar": 0.0011825789042632096
+  },
+  "limitation": "MD pilot only. No thermodynamic integration, solid/liquid identification, or free energy. Single-process Python callback; converge time step, size and duration."
+}

@@ -1,0 +1,56 @@
+INFO:espei.espei_script - espei version       0.9.1
+INFO:espei.espei_script - pycalphad version   0.11.2
+INFO:espei.espei_script - dask version        2026.11.0
+INFO:espei.espei_script - distributed version 2026.11.0
+INFO:espei.espei_script - symengine version   0.13.0
+INFO:espei.espei_script - emcee version       2.2.1
+INFO:espei.espei_script - If you use ESPEI for work presented in a publication, we ask that you cite the following paper:
+    B. Bocklund, R. Otis, A. Egorov, A. Obaied, I. Roslyakova, Z.-K. Liu, ESPEI for efficient thermodynamic database development, modification, and uncertainty quantification: application to Cu-Mg, MRS Commun. (2019) 1-10. doi:10.1557/mrc.2019.59.
+INFO:espei.espei_script - Not using a parallel scheduler. ESPEI is running MCMC on a single core.
+INFO:espei.error_functions.context - Fitting 2 degrees of freedom.
+INFO:espei.optimizers.opt_mcmc - Initializing a normal prior for the parameters.
+INFO:espei.optimizers.opt_mcmc - Initializing 4 chains with 2 chains per parameter.
+INFO:espei.optimizers.opt_mcmc - Using a deterministic ensemble sampler.
+INFO:espei.optimizers.opt_mcmc - Running MCMC for 20 iterations.
+INFO:espei.optimizers.opt_mcmc - [#                             ] (1 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 0.1
+INFO:espei.optimizers.opt_mcmc - [###                           ] (2 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 0.2
+INFO:espei.optimizers.opt_mcmc - [####                          ] (3 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 0.2
+INFO:espei.optimizers.opt_mcmc - [######                        ] (4 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 0.3
+INFO:espei.optimizers.opt_mcmc - [#######                       ] (5 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 0.3
+INFO:espei.optimizers.opt_mcmc - [#########                     ] (6 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 0.4
+INFO:espei.optimizers.opt_mcmc - [##########                    ] (7 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 0.4
+INFO:espei.optimizers.opt_mcmc - [############                  ] (8 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 0.5
+INFO:espei.optimizers.opt_mcmc - [#############                 ] (9 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 0.5
+INFO:espei.optimizers.opt_mcmc - [###############               ] (10 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 0.6
+INFO:espei.optimizers.opt_mcmc - [################              ] (11 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 0.6
+INFO:espei.optimizers.opt_mcmc - [##################            ] (12 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 0.7
+INFO:espei.optimizers.opt_mcmc - [###################           ] (13 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 0.7
+INFO:espei.optimizers.opt_mcmc - [#####################         ] (14 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 0.8
+INFO:espei.optimizers.opt_mcmc - [######################        ] (15 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 0.8
+INFO:espei.optimizers.opt_mcmc - [########################      ] (16 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 0.9
+INFO:espei.optimizers.opt_mcmc - [#########################     ] (17 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 1.0
+INFO:espei.optimizers.opt_mcmc - [###########################   ] (18 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 1.0
+INFO:espei.optimizers.opt_mcmc - [############################  ] (19 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 1.1
+INFO:espei.optimizers.opt_mcmc - [##############################] (20 of 20)
+INFO:espei.optimizers.opt_mcmc - Current time (s): 1.1
+INFO:espei.optimizers.opt_mcmc - MCMC complete.
+INFO:espei.optimizers.opt_mcmc - Fit time (s): 1.1

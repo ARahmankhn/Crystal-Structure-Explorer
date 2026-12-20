@@ -1,0 +1,3 @@
+element_A,element_B,kind,phase_1,phase_2,x_B_phase_1,x_B_phase_2,temperature_K,pressure_bar,source,role,nominal_wt_percent_Ni,reference_url,notes
+Cu,Ni,solidus,FCC_A1,LIQUID,0.3666436406,0.3666436406,1513,1e-09,Rukmangathan and Vijayan (2008) Table 2,calibration,34.84,https://smenec.org/index.php/1/article/download/619/546/1779,Nominal wt% Ni; vacuum 1e-6 mbar; chemical assay and carbon contamination may differ; no per-point uncertainty reported
+Cu,Ni,liquidus,LIQUID,FCC_A1,0.3666436406,0.3666436406,1551,1e-09,Rukmangathan and Vijayan (2008) Table 2,calibration,34.84,https://smenec.org/index.php/1/article/download/619/546/1779,Nominal wt% Ni; vacuum 1e-6 mbar; chemical assay and carbon contamination may differ; no per-point uncertainty reported

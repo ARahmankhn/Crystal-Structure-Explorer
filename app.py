@@ -1,28 +1,30 @@
-"""Main entry point for the Crystal Structure Explorer Streamlit app."""
-
+"""AlloyPhase: CALPHAD equilibrium and crystal structure exploration."""
 import streamlit as st
-
 from components.sidebar import render_sidebar
+from components.results import display_results
+from components.phase_diagram import render_binary
 
-
-# Configure the Streamlit page.
-st.set_page_config(page_title="Crystal Structure Explorer", layout="wide")
-
-# App title.
-st.title("Crystal Structure Explorer")
-
-# Render sidebar content.
-render_sidebar()
-
-# File uploader for CIF files.
-uploaded_file = st.file_uploader(
-    "Upload a CIF file",
-    type=["cif"],
-    help="Choose a crystallographic information file (.cif) to explore.",
-)
-
-# Placeholder app content.
-if uploaded_file is not None:
-    st.info("CIF file uploaded. Structure parsing and analysis features are coming soon.")
+st.set_page_config(page_title="AlloyPhase | Materials Laboratory",page_icon="⚛",layout="wide")
+page = render_sidebar()
+if page == "Binary phase diagrams":
+    render_binary()
+elif page == "Crystal structures":
+    display_results()
 else:
-    st.write("Upload a CIF file to begin exploring crystal structure data.")
+    st.title("Research roadmap")
+    st.write("Current release: a real thermodynamic equilibrium solver and crystal analysis.")
+    st.markdown("""
+| Capability | Status |
+|---|---|
+| Crystal parsing, symmetry, 3D cell | Implemented |
+| Binary equilibrium from supplied TDB | Implemented |
+| MLIP/DFT calculator adapters | Planned |
+| Atomistic formation energy and convex hull | Planned |
+| Finite-temperature solid and liquid free energies | Planned |
+| CALPHAD parameter fitting and TDB export | Planned |
+| Cross-model and experimental validation | Planned |
+
+DFT and MLIPs calculate energies, forces and stresses; they do not by themselves yield finite-temperature phase equilibria.
+Future adapters will generate consistently referenced atomistic data, followed by free-energy calculations and validation.
+No DFT or MLIP simulation is executed in this release.
+""")

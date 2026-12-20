@@ -1,10 +1,12 @@
-"""Sidebar component for the Crystal Structure Explorer app."""
-
+"""Main navigation."""
 import streamlit as st
 
 
 def render_sidebar():
-    """Render a simple sidebar title and description."""
-    # Sidebar placeholder content.
-    st.sidebar.title("Crystal Structure Explorer")
-    st.sidebar.write("Use this panel for filters and options in future updates.")
+    st.sidebar.title("AlloyPhase")
+    st.sidebar.caption("Computational materials laboratory")
+    page = st.sidebar.radio("Workspace", ["Binary phase diagrams", "Crystal structures", "Research roadmap"])
+    st.sidebar.divider()
+    st.sidebar.caption("v0.1 • CALPHAD foundation")
+    st.sidebar.caption("All predictions depend on the supplied thermodynamic model and candidate phases.")
+    return page

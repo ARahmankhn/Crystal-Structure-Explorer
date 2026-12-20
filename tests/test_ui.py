@@ -102,3 +102,16 @@ def test_assessment_workspace(monkeypatch,tmp_path):
     for work in ("Quasi-harmonic approximation","MACE–LAMMPS MD"):
         next(r for r in app.radio if r.label=="Workflow").set_value(work).run()
         assert not app.exception and not app.error
+
+def test_campaign_workspace(monkeypatch,tmp_path):
+    import components.campaign as mod
+    monkeypatch.setattr(mod,"ROOT",tmp_path)
+    app=AppTest.from_file(APP,default_timeout=90).run()
+    app.sidebar.radio[0].set_value("High-throughput research campaigns").run()
+    next(s for s in app.multiselect if s.label=="Candidate lattices").set_value(["FCC"])
+    next(n for n in app.number_input if n.label=="Swap attempts per start").set_value(100)
+    next(b for b in app.button if b.label=="Generate SQS and calculation manifest").click().run()
+    assert not app.exception and not app.error
+    for mode in ["Run and collect","Active learning","HPC jobs","MACE thermodynamic integration","TI grid and HPC","Predict from Gibbs data"]:
+        next(r for r in app.radio if r.label=="Campaign workflow").set_value(mode).run()
+        assert not app.exception and not app.error

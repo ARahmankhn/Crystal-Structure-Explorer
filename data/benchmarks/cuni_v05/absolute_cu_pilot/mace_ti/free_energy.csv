@@ -1,0 +1,2 @@
+element_A,element_B,phase,x_B,temperature_K,free_energy_eV_atom,kind,pressure_bar,reference_id,method,sigma_eV_atom,volume_A3_atom,quadrature_indicator_eV_atom
+Cu,Ni,FCC_A1,0.0,300.0,-4.124183554581465,gibbs,1.01325,28df99db6b13be2011a2fc9b38d5f6957d7191d6eda1f09093450e0038072f04,MACE_classical_reference_TI,0.0008300823634902082,11.820989708313167,8.936702025619248e-06

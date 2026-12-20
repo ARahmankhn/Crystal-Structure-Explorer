@@ -1,9 +1,10 @@
 # AlloyPhase | Crystal Structure Explorer
 
 A Streamlit materials laboratory developed from the Crystal Structure Explorer scaffold.
-Version 0.4 adds quasi-harmonic Gibbs energies, MACE-driven LAMMPS, CALPHAD fitting,
-TDB export, native ESPEI calibration, experimental validation and uncertainty
-propagation to the existing v0.3 finite-temperature workflows.
+Version 0.5 adds automated pair-correlation SQS, restartable multi-model calculation
+campaigns, active-learning acquisition, classical MACE reference thermodynamic
+integration, Slurm/PBS job staging and a Gibbs-to-TDB prediction workflow. It
+retains v0.4 thermodynamic assessment and v0.3 finite-temperature workflows.
 
 ## Run locally
 
@@ -148,3 +149,20 @@ See the [v0.4 guide](docs/assessment-workflow.md) for commands and assumptions,
 The synthetic Gibbs fixture is not DFT/MLIP-derived or a literature-assessed
 Cu–Ni database; no production-grade assessment or MACE thermodynamic
 integration is claimed. Native MACE LAMMPS plugins are staged, not executed.
+
+## High-throughput predictive research campaigns (v0.5)
+
+Use **High-throughput research campaigns** in the navigation to generate
+optimised periodic pair SQS and ordered candidates, stage or run independent
+MACE/CHGNet/QE tasks, collect per-model sampled hulls, select DFT calculations
+through active learning and stage Slurm/PBS jobs. Single-state and explicit
+TI grids transfer MACE free-energy differences from verified reference
+Hamiltonians; only compatible absolute isobaric energies feed the CALPHAD
+fit and phase diagram.
+
+See [complete campaign and HPC guide](docs/campaign-workflow.md),
+[actual v0.5 pilots](data/benchmarks/cuni_v05/README.md) and
+`python campaign_cli.py --help`. Converged composition- and temperature-resolved
+absolute solid/liquid Gibbs grids and independent validation remain necessary
+for a predictive binary assessment. No remote cluster submission or MLIP
+fine-tuning is performed automatically.

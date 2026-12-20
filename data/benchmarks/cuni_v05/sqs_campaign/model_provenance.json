@@ -1,0 +1,22 @@
+{
+  "0": {
+    "ase_version": "3.30.0",
+    "checkpoint_tensor_sha256": "3b29809866ad4e04f474011a955a73618a5f2c8a3ce66619fee216f1f495ac1c",
+    "device": "cpu",
+    "dispersion": false,
+    "dtype": "float64",
+    "engine": "MACE",
+    "model": "small",
+    "package_version": "0.3.17",
+    "torch_version": "2.7.1+cpu"
+  },
+  "1": {
+    "ase_version": "3.30.0",
+    "checkpoint_tensor_sha256": "27f12f6d42174d159bb65eb013a6400b643dce65634a8b95a3e3bd0b7ffb20c4",
+    "device": "cpu",
+    "engine": "CHGNet",
+    "model": "0.3.0",
+    "package_version": "0.4.2",
+    "torch_version": "2.7.1+cpu"
+  }
+}

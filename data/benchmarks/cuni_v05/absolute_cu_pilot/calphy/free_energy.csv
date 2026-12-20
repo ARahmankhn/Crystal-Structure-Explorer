@@ -1,0 +1,2 @@
+element_A,element_B,phase,x_B,temperature_K,free_energy_eV_atom,kind,pressure_bar,reference_id,method,calphy_report_eV_atom,reported_error_eV_atom,dissipation_eV_atom,measured_pressure_bar,report_pressure_bar,volume_A3_atom,n_atoms
+Cu,Ni,FCC_A1,0.0,300.0,-3.573752825182561,gibbs,1.01325,ea5adcd00b1c5b8c031d8d246c285f3527e84c7c1ecd4f9d3656fd8c8002072a,calphy_solid,-3.573752825182561,0.0008295463063523467,-0.0016931563691072737,52.75167,1.01325,11.979121542113518,32

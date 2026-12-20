@@ -27,11 +27,14 @@ configuration choices. A local/CLI adapter is available, including input/output 
 Import existing outputs with consistent reference conventions before attempting
 a model comparison. VASP can be optional for users with a valid licence.
 
-## Milestone 4 — finite-temperature thermodynamics
+## Milestone 4 — finite-temperature thermodynamics (v0.3 initial implementation)
 
-Add phonon/QHA calculations for solids, configuration sampling or cluster
-expansion/Monte Carlo for disorder, and liquid/anharmonic free energies via
-thermodynamic integration. Validate melting and coexistence properties, then fit
+Implemented harmonic Phonopy forces/free energies, fixed-lattice ICET canonical
+Monte Carlo integration, local LAMMPS/Calphy classical absolute free energies
+for ordered solids and liquids, and a sampled common-tangent phase map.
+See [the implementation guide](finite-temperature.md) for scope and benchmarks.
+Still needed: QHA, solid-solution Gibbs free energies, robust compositional and
+thermal sampling; validate melting and coexistence properties, then fit
 appropriate Gibbs models (Redlich–Kister or sublattice/compound energy formalism).
 Use ESPEI for parameter fitting and uncertainty analysis, export a traceable TDB,
 and feed it into the existing equilibrium module. Do not double-count entropy

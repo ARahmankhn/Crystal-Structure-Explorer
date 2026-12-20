@@ -66,3 +66,19 @@ def test_real_atomistic_ui_comparison(monkeypatch, tmp_path):
     assert next(m for m in app.metric if m.label=="Eligible energies").value=="3"
     assert any("Compare independent model predictions" in h.value for h in app.subheader)
     assert len(app.get("plotly_chart"))==2
+
+
+def test_finite_temperature_ui():
+    app=AppTest.from_file(APP,default_timeout=60).run()
+    app.sidebar.radio[0].set_value("Finite-temperature thermodynamics").run()
+    assert not app.exception and not app.error
+    next(b for b in app.button if b.label=="Construct sampled phase map").click().run(timeout=60)
+    assert not app.exception and not app.error
+    assert len(app.get("plotly_chart"))==2
+    next(r for r in app.radio if r.label=="Free-energy data source").set_value("Computed Cu–Ni MC benchmark").run()
+    next(b for b in app.button if b.label=="Construct sampled phase map").click().run(timeout=60)
+    assert not app.exception and not app.error
+    assert len(app.get("plotly_chart"))==2
+    for name in ("Harmonic phonons","Configurational Monte Carlo","Absolute free energy"):
+        next(r for r in app.radio if r.label=="Workflow").set_value(name).run()
+        assert not app.exception and not app.error

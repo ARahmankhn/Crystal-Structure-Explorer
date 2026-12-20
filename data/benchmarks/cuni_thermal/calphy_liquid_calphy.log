@@ -1,0 +1,33 @@
+2026-12-20 19:03:49,585 calphy.helpers INFO     Master random seed is 42 (md.seed; recorded in input_file.yaml)
+2026-12-20 19:03:49,585 calphy.helpers INFO     Temperature start: 2000.000000 K, temperature stop: 2000.000000 K, pressure: 0.000000 bar
+2026-12-20 19:03:49,585 calphy.helpers INFO     Pressure adjusted in iso
+2026-12-20 19:03:49,585 calphy.helpers INFO     Reference phase is liquid
+2026-12-20 19:03:49,585 calphy.helpers INFO     Melting cycle will run, this can be turned off using the keyword melting_cycle
+2026-12-20 19:03:49,585 calphy.helpers INFO     Solidification detection enabled at tolerance.liquid_fraction = 0.1
+2026-12-20 19:03:49,585 calphy.helpers INFO     Thermostat/Barostat combo for equilibration cycle is not explicitely specified
+2026-12-20 19:03:49,585 calphy.helpers INFO     Thermostat/Barostat combo for equilibration cycle can be specified using keyword equilibration_control
+2026-12-20 19:03:49,586 calphy.helpers INFO     Nose-Hoover thermostat damping is 0.100000
+2026-12-20 19:03:49,586 calphy.helpers INFO     Nose-Hoover barostat damping is 0.100000
+2026-12-20 19:03:49,586 calphy.helpers INFO     These values can be tuned by adding in the input file:
+2026-12-20 19:03:49,586 calphy.helpers INFO     nose_hoover:
+2026-12-20 19:03:49,586 calphy.helpers INFO        thermostat_damping: <float>
+2026-12-20 19:03:49,586 calphy.helpers INFO        barostat_damping: <float>
+2026-12-20 19:03:49,586 calphy.helpers INFO     Integration stage is done using Nose-Hoover thermostat and barostat when needed
+2026-12-20 19:03:49,586 calphy.helpers INFO     Thermostat damping is 0.100000
+2026-12-20 19:03:49,586 calphy.helpers INFO     Barostat damping is 0.100000
+2026-12-20 19:03:49,586 calphy.helpers INFO     108 atoms in 1 cells on 1 cores
+2026-12-20 19:03:49,586 calphy.helpers INFO     pair_style: eam/alloy
+2026-12-20 19:03:49,586 calphy.helpers INFO     pair_coeff: * * /tmp/calphy_liquid/6e1162ecf5754f66927b4b416244fc18/potential.eam Cu Ni
+2026-12-20 19:03:49,783 calphy.helpers INFO     Starting melting cycle with thigh temp 4000.000000, factor 1.000000
+2026-12-20 19:03:50,501 calphy.helpers INFO     fraction of solids found: 0.000000
+2026-12-20 19:03:51,683 calphy.helpers INFO     At count 1 mean pressure is 44.87 bar, std 1393.55, vol/atom 13.5148
+2026-12-20 19:03:51,683 calphy.helpers INFO     Pressure within tolerance
+2026-12-20 19:03:51,683 calphy.helpers INFO     finalized vol/atom 13.514832 at pressure 44.869331
+2026-12-20 19:03:51,683 calphy.helpers INFO     Avg box dimensions x: 11.343000, y: 11.343000, z:11.343000
+2026-12-20 19:03:52,204 calphy.helpers INFO     Averaging routine finished in 2.618021 s
+2026-12-20 19:03:52,204 calphy.helpers INFO     integration iteration 1: warm start of 1000 steps (n_equilibration_steps = 3000)
+2026-12-20 19:03:59,769 calphy.helpers INFO     Integration cycle 1 finished in 7.565138 s
+2026-12-20 19:03:59,769 calphy.helpers INFO     integration iteration 2 starts from conf.fe.backward_1.data (end of the previous backward leg)
+2026-12-20 19:03:59,770 calphy.helpers INFO     integration iteration 2: warm start of 1000 steps (n_equilibration_steps = 3000)
+2026-12-20 19:04:07,869 calphy.helpers INFO     Integration cycle 2 finished in 8.099975 s
+2026-12-20 19:04:07,878 calphy.helpers INFO     Report written in /tmp/calphy_liquid/6e1162ecf5754f66927b4b416244fc18/fe-structure.data-liquid-2000-0/report.yaml

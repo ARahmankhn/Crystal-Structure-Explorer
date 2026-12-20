@@ -1,8 +1,8 @@
 # AlloyPhase | Crystal Structure Explorer
 
 A Streamlit materials laboratory developed from the Crystal Structure Explorer scaffold.
-Version 0.2 implements CALPHAD equilibrium, crystal analysis and atomistic
-formation-energy/phase-stability screening using MACE, CHGNet and Quantum ESPRESSO.
+Version 0.3 extends CALPHAD and atomistic phase stability with real finite-temperature
+Phonopy, ICET/Monte Carlo, LAMMPS/Calphy and sampled binary phase-equilibrium workflows.
 
 ## Run locally
 
@@ -16,7 +16,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Open http://localhost:8501. No account, API key or GPU is needed for this release.
+Open http://localhost:8501. No account, API key or GPU is needed for the basic CALPHAD and crystal workspaces. Optional calculation engines may need downloaded models, local executables or HPC resources.
 
 ### Binary phase diagrams
 
@@ -79,8 +79,26 @@ Configure the operator-owned executable and UPF paths. See
 convergence and the CLI. PBE and PBEsol are supported; use pseudopotentials
 appropriate to the selected functional. Do not reuse inconsistent energies.
 
-The atomistic engine is not a finite-temperature phase-diagram predictor.
+The 0 K atomistic engine alone is not a finite-temperature phase-diagram predictor.
 See [scientific assumptions and verification](docs/atomistic-workflow.md).
+
+## Finite-temperature thermodynamics (v0.3)
+
+Choose **Finite-temperature thermodynamics** in the sidebar. Calculate harmonic
+Helmholtz energies from actual MACE/CHGNet/DFT displaced forces; fit ICET cluster
+expansions and integrate canonical Monte Carlo samples; stage and execute
+LAMMPS/Calphy ordered-solid and liquid classical free-energy jobs; combine
+compatible Gibbs samples to construct a temperature–composition phase map.
+The interface includes a synthetic illustration and a computed, constrained
+Cu–Ni Monte Carlo benchmark. The CLI supports independent local/HPC jobs and
+staging or executing Calphy grids.
+
+Install and configure optional engines using [the finite-temperature guide](docs/finite-temperature.md).
+Actual execution records are in [v0.3 benchmarks](data/benchmarks/cuni_thermal/README.md).
+Constrained Helmholtz calculations and incomplete occupational solid basins are
+not assessed Gibbs models. A quantitative solid/liquid phase diagram requires
+complete, consistently referenced free energies of all relevant phases and
+independent convergence and experimental validation.
 
 ## Verification
 

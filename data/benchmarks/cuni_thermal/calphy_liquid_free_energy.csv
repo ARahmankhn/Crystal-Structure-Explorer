@@ -1,0 +1,2 @@
+element_A,element_B,phase,x_B,temperature_K,free_energy_eV_atom,kind,pressure_bar,reference_id,method,calphy_report_eV_atom,reported_error_eV_atom,dissipation_eV_atom,measured_pressure_bar,report_pressure_bar,volume_A3_atom,n_atoms
+Cu,Ni,LIQUID,0.5,2000.0,-5.266942946401196,gibbs,0.0,ea5adcd00b1c5b8c031d8d246c285f3527e84c7c1ecd4f9d3656fd8c8002072a,calphy_liquid,-5.266942946401196,0.0007350426039653967,0.002108110694657439,44.869331,0.0,13.514832357605231,108

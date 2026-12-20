@@ -1,0 +1,2 @@
+-r requirements.txt
+phonopy==3.5.1

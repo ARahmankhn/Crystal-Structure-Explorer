@@ -5,6 +5,9 @@ Version 0.5 adds automated pair-correlation SQS, restartable multi-model calcula
 campaigns, active-learning acquisition, classical MACE reference thermodynamic
 integration, Slurm/PBS job staging and a Gibbs-to-TDB prediction workflow. It
 retains v0.4 thermodynamic assessment and v0.3 finite-temperature workflows.
+Version 0.5.1 adds an optional OpenPhase phase-field pilot downstream of
+thermodynamics: stable tie-line linearisation, verified native input staging,
+operator-owned execution and serial VTS phase-field means.
 
 ## Run locally
 
@@ -166,3 +169,10 @@ See [complete campaign and HPC guide](docs/campaign-workflow.md),
 absolute solid/liquid Gibbs grids and independent validation remain necessary
 for a predictive binary assessment. No remote cluster submission or MLIP
 fine-tuning is performed automatically.
+
+## OpenPhase phase-field microstructure (v0.5.1)
+
+Open [the phase-field workflow](docs/openphase-workflow.md) for the pinned
+OpenPhase dependency, narrow equilibrium handoff, Al–Cu benchmark and experimental
+local binary adaptation. Native installation and calibrated kinetics are required;
+this is not an equilibrium solver or a validated microstructure prediction.

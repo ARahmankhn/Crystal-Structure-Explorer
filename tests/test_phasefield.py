@@ -90,6 +90,6 @@ def test_microstructure_workspace():
     app=AppTest.from_file(str(FIT.parents[5]/"app.py"),default_timeout=60).run()
     app.sidebar.radio[0].set_value("Phase-field microstructure").run()
     assert not app.exception and not app.error
-    next(c for c in app.checkbox if c.label.startswith("I verified")).check().run()
+    next(c for c in app.checkbox if c.label.startswith("I verified the phase identities,")).check().run()
     next(b for b in app.button if b.label=="Calculate local linear handoff").click().run()
     assert not app.exception and not app.error and app.get("plotly_chart")

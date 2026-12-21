@@ -5,7 +5,11 @@ Version 0.5 adds automated pair-correlation SQS, restartable multi-model calcula
 campaigns, active-learning acquisition, classical MACE reference thermodynamic
 integration, Slurm/PBS job staging and a Gibbs-to-TDB prediction workflow. It
 retains v0.4 thermodynamic assessment and v0.3 finite-temperature workflows.
-Version 0.5.1 adds an optional OpenPhase phase-field pilot downstream of
+Version 0.6 extends the optional OpenPhase integration to grain growth,
+binary solidification, local eutectic and NiTi precipitation; includes CALPHAD
+constitutive handoffs, MACE/CHGNet material evidence, native VTS analysis and
+actual short native driver tests.
+Version 0.5.1 added an optional OpenPhase phase-field pilot downstream of
 thermodynamics: stable tie-line linearisation, verified native input staging,
 operator-owned execution and serial VTS phase-field means.
 
@@ -176,3 +180,10 @@ Open [the phase-field workflow](docs/openphase-workflow.md) for the pinned
 OpenPhase dependency, narrow equilibrium handoff, Al–Cu benchmark and experimental
 local binary adaptation. Native installation and calibrated kinetics are required;
 this is not an equilibrium solver or a validated microstructure prediction.
+
+## Multiscale phase-field transformations (v0.6)
+
+See [native OpenPhase and CALPHAD/MLIP coupling](docs/phasefield-v06.md)
+for all supported drivers, exact build and runtime instructions, native numerical
+evidence and scientific limitations. The Streamlit workspace also provides actual
+benchmark snapshot slices and supports serial VTS/metrics upload.

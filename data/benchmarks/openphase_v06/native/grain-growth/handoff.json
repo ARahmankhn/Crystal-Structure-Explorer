@@ -1,0 +1,31 @@
+{
+  "schema": "alloyphase-phasefield-coupling-v6",
+  "mode": "grain-growth",
+  "elements": [
+    "Al",
+    "Cu"
+  ],
+  "phase_index": {
+    "0": "ALPHA"
+  },
+  "all_equilibrium_phases": [
+    "ALPHA",
+    "BETA",
+    "LIQUID"
+  ],
+  "database_sha256": "c2992c52b18ea8bdc72333370f52cc3cb9e9faddbdfdbd5b37f72b0c60900398",
+  "pressure_Pa": 101325.0,
+  "temperature_range_K": [
+    550.0,
+    550.0
+  ],
+  "engine": "pycalphad 0.11.2",
+  "composition_basis": "atomic fraction B",
+  "qualification": "Candidate-dependent local equilibrium model; not a calibrated kinetic prediction.",
+  "bulk_x_B": 0.005,
+  "temperature_K": 550.0,
+  "limitations": [
+    "NormalGG has no temperature, composition diffusion or chemical free-energy module.",
+    "CALPHAD is an applicability gate only; use independently calibrated energy and mobility at this state."
+  ]
+}

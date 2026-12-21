@@ -1,0 +1,3 @@
+step,time_s,time_basis,grid_points,file,mean_phase_0,mean_phase_1
+0,0.0,native_reported_dt,262144,PhaseField_00000000.vts,1.0,0.0
+1,4.26667,native_reported_dt,262144,PhaseField_00000001.vts,1.0,0.0

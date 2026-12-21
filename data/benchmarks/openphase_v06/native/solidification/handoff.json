@@ -1,0 +1,61 @@
+{
+  "schema": "alloyphase-openphase-handoff-v1",
+  "elements": [
+    "Cu",
+    "Ni"
+  ],
+  "composition_basis": "atomic fraction B",
+  "phases": {
+    "liquid": "LIQUID",
+    "solid": "FCC_A1"
+  },
+  "all_equilibrium_phases": [
+    "FCC_A1",
+    "LIQUID"
+  ],
+  "pressure_Pa": 101325.0,
+  "bulk_x_B": 0.39,
+  "temperature_range_K": [
+    1540.0,
+    1560.0
+  ],
+  "T_ref_K": 1550.0,
+  "points": 9,
+  "max_allowed_x_error": 0.002,
+  "fits": {
+    "liquid": {
+      "x_at_T_ref": 0.3396997749801949,
+      "dx_dT_per_K": 0.0022950914271902103,
+      "slope_K_per_atomic_fraction": 435.71248977399586,
+      "max_abs_x_error": 0.00023465087091073533
+    },
+    "solid": {
+      "x_at_T_ref": 0.4274152606266481,
+      "dx_dT_per_K": 0.0022598427981416467,
+      "slope_K_per_atomic_fraction": 442.5086562757097,
+      "max_abs_x_error": 8.642766102068267e-05
+    }
+  },
+  "intersection": {
+    "x_B": 6.050987407235064,
+    "temperature_K": 4038.479354065198
+  },
+  "openphase": {
+    "Cs_0_1": 6.050987407235064,
+    "Ts_0_1": 4038.479354065198,
+    "ML_0_1": 435.71248977399586,
+    "ML_1_0": 442.5086562757097,
+    "RefElement": "CU",
+    "Comp_0": "NI",
+    "Comp_1": "CU"
+  },
+  "database_sha256": "60c292532407c902088a4a667e97f579e973c6f2d89956e3a6426ea4963d3482",
+  "equilibrium_engine": "pycalphad 0.11.2",
+  "limitations": [
+    "Local linear approximation only; intersection is a mathematical line anchor, not a validated melting point.",
+    "Equilibrium conditional on database and included candidate phases. No uncertainty propagation or kinetic coefficients.",
+    "Do not extrapolate temperature or use for invariants, miscibility gaps or line compounds."
+  ],
+  "fit_source_sha256": "716f053eef449519b2a71e428bb898efd0b3de68da91a7b74714e7947269eb62",
+  "fit_reference_id": "synthetic-fit-v04"
+}

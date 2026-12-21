@@ -42,7 +42,7 @@ else:
 | ESPEI calibration, holdout experimental validation and conditional UQ | Implemented; assessment remains incomplete |
 | Pair-correlation SQS, restartable multi-model grids and HPC task arrays | Implemented |
 | MACE reference Hamiltonian TI and active-learning DFT acquisition | Implemented; converged absolute alloy dataset required |
-| OpenPhase local equilibrium handoff and external pilot staging | Implemented; native execution and physical validation require local OpenPhase installation |
+| OpenPhase grain growth, solidification, eutectic and NiTi precipitation | External native pilots; local CALPHAD and MLIP evidence bridges; validation required |
 
 DFT and MLIPs calculate energies, forces and stresses; they do not by themselves yield finite-temperature phase equilibria.
 Atomistic adapters generate consistently referenced energies. Finite-temperature modules provide constrained screening or absolute free energies; comprehensive assessed models and convergence across independent experiments remain future work.

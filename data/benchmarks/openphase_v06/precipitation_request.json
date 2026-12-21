@@ -1,0 +1,11 @@
+{
+  "elements": [
+    "Ti",
+    "Ni"
+  ],
+  "matrix": "B2",
+  "precipitate": "NI4TI3",
+  "x": 0.51,
+  "t_min": 770,
+  "t_max": 775
+}

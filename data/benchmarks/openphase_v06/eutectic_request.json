@@ -1,0 +1,20 @@
+{
+  "elements": [
+    "Al",
+    "Cu"
+  ],
+  "liquid": "LIQUID",
+  "alpha": "ALPHA",
+  "beta": "BETA",
+  "probes": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "t_min": 550,
+  "t_max": 555,
+  "invariant_bracket": [
+    560,
+    575
+  ]
+}

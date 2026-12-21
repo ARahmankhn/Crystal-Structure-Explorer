@@ -1,0 +1,23 @@
+{
+  "sigma_J_m2": {
+    "0_0": 0.035,
+    "0_1": 0.035,
+    "1_1": 0.035
+  },
+  "mobility_m4_J_s": {
+    "0_0": 5e-18,
+    "0_1": 5e-18,
+    "1_1": 5e-18
+  },
+  "diffusion_m2_s": [
+    6e-19,
+    6e-19
+  ],
+  "entropy_J_m3_K": [
+    0,
+    -80000.0
+  ],
+  "nuclei_density_m3": 1e+21,
+  "nuclei_radius_mean_m": 1e-08,
+  "nuclei_radius_std_m": 2e-09
+}

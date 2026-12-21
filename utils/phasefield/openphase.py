@@ -155,7 +155,7 @@ def _job(root):
         raise ValueError("Not a supported OpenPhase job.")
     if _digest(root/"ProjectInput.opi")!=m["input_sha256"]:
         raise ValueError("ProjectInput.opi differs from the staged manifest.")
-    for name in ("handoff","material"):
+    for name in ("handoff","material","mlip_report","elastic_report"):
         if f"{name}_sha256" in m and _digest(root/f"{name}.json")!=m[f"{name}_sha256"]:
             raise ValueError(f"{name} differs from staged manifest.")
     return root,m
@@ -164,9 +164,13 @@ def _job(root):
 def run(root, executable=None, timeout=600):
     """Run only an operator-installed executable, in the staged working directory."""
     root,m=_job(root)
-    exe=Path(executable or os.environ.get("OPENPHASE_SOLIDIFICATION_EXE",""))
+    driver_env={"SolidificationAlCu":"OPENPHASE_SOLIDIFICATION_EXE","NormalGG":"OPENPHASE_GRAIN_GROWTH_EXE",
+                "EutecticII":"OPENPHASE_EUTECTIC_EXE","PrecipitationNiTi":"OPENPHASE_PRECIPITATION_EXE"}
+    env_key=driver_env.get(m["driver"])
+    if env_key is None:raise ValueError("Unsupported native driver.")
+    exe=Path(executable or os.environ.get(env_key,""))
     if not exe.is_absolute() or not exe.is_file() or not os.access(exe,os.X_OK):
-        raise ValueError("Configure an absolute, executable OPENPHASE_SOLIDIFICATION_EXE built from the pinned driver.")
+        raise ValueError(f"Configure an absolute, executable {env_key} built from the pinned driver.")
     if not 1<=_number(timeout)<=86400:
         raise ValueError("Timeout must be 1–86400 seconds.")
     if (root/"execution.json").exists() or (root/"launcher.log").exists():
@@ -174,7 +178,7 @@ def run(root, executable=None, timeout=600):
     result={"status":"running","executable":str(exe.resolve()),"executable_sha256":_digest(exe),
             "source_revision_expected":REVISION,"binary_source_verified":False}
     status=root/"execution.json"
-    status.write_text(json.dumps(result,indent=2))
+    with status.open("x") as f:json.dump(result,f,indent=2)
     try:
         with (root/"launcher.log").open("x") as log:
             proc=subprocess.run([str(exe.resolve())],cwd=root,stdout=log,stderr=subprocess.STDOUT,timeout=timeout,check=False)
@@ -184,9 +188,17 @@ def run(root, executable=None, timeout=600):
     except OSError as exc:
         result.update(status="failed",error=str(exc))
     # A process exit is not proof of numerical stability or physically correct results.
-    matches=re.findall(r"(Diffusion|Phase-field) max time step\s*:\s*([0-9.eE+\-]+)",(root/"launcher.log").read_text(errors="replace"))
+    log_text=(root/"launcher.log").read_text(errors="replace") if (root/"launcher.log").exists() else ""
+    matches=re.findall(r"(Diffusion|Phase-field) max time step\s*:\s*([0-9.eE+\-]+)",log_text)
     result["reported_stability_limits_s"]={k:float(v) for k,v in matches}
-    result["dt_exceeds_reported_limit"]=any(m["dt_s"]>v for v in result["reported_stability_limits_s"].values())
+    effective=m["dt_s"]
+    if m.get("dt_policy")=="native_diffusion_override":
+        times=re.findall(r"(?m)^Time step:\s*([0-9.eE+\-]+)",log_text)
+        effective=float(times[-1]) if times else None
+        if effective is not None and (not math.isfinite(effective) or effective<=0):effective=None
+        result["effective_dt_s"]=effective
+    result["dt_exceeds_reported_limit"]=effective is not None and any(effective>v for v in result["reported_stability_limits_s"].values())
+    result["stability_verified"]=False
     status.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     return result
 
@@ -202,10 +214,15 @@ def collect(root):
             raise ValueError("VTS file exceeds 100 MB; use ParaView for heavy jobs.")
         tree=ET.parse(p)
         pieces=tree.findall(".//Piece")
-        if len(pieces)!=1: raise ValueError("Only a single serial structured-grid piece is supported.")
-        piece=pieces[0]
+        if len(pieces)==1:
+            piece=pieces[0];ext=piece.attrib["Extent"]
+        elif not pieces:
+            piece=tree.find("./StructuredGrid")
+            if piece is None:raise ValueError("Expected native serial StructuredGrid.")
+            ext=piece.attrib["WholeExtent"]
+        else:raise ValueError("Only a single serial structured-grid piece is supported.")
         fields={}
-        extent=list(map(int,piece.attrib["Extent"].split()))
+        extent=list(map(int,ext.split()))
         if len(extent)!=6: raise ValueError("Invalid structured-grid extent.")
         n=math.prod(extent[i+1]-extent[i]+1 for i in (0,2,4))
         for i in (0,1):

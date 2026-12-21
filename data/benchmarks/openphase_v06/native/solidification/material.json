@@ -1,0 +1,11 @@
+{
+  "diffusion_liquid_m2_s": 3e-09,
+  "diffusion_solid_m2_s": 0,
+  "entropy_fusion_J_m3_K": 1000000.0,
+  "sigma_ls_J_m2": 0.24,
+  "sigma_ll_J_m2": 0.24,
+  "sigma_ss_J_m2": 0.24,
+  "mobility_ls_m4_J_s": 8e-10,
+  "mobility_ll_m4_J_s": 8e-10,
+  "mobility_ss_m4_J_s": 4e-12
+}

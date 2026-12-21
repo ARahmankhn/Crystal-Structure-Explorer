@@ -18,7 +18,10 @@ def render_microstructure():
     st.title("Phase-field microstructure")
     st.caption("Thermodynamic handoff · [OpenPhase academic edition]("+UPSTREAM+")")
     st.info("CALPHAD determines thermodynamic equilibrium. OpenPhase evolves spatial phase fields under specified kinetics, initial and boundary conditions. This pilot is not a validated microstructure predictor.")
-    hand,job=st.tabs(["Local equilibrium handoff","Prepare native OpenPhase job"])
+    v6,hand,job=st.tabs(["v0.6 transformations","v0.5.1 local equilibrium handoff","v0.5.1 native job"])
+    with v6:
+        from components.microstructure_v6 import render_v6
+        render_v6()
     with hand:
         try:
             stored=st.session_state.get("assessment")

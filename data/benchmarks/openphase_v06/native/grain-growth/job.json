@@ -1,0 +1,37 @@
+{
+  "schema": "alloyphase-openphase-job-v1",
+  "status": "staged",
+  "scenario": "grain-growth",
+  "mode": "experimental-coupled",
+  "upstream": "https://github.com/ICAMS/OpenPhase",
+  "source_revision": "f201751168f55eb5bd9539aa925fb8d61e5c3649",
+  "template_blob": "21d4ebb9a9e72abe07dab73fa45d1ed6dc2c913b",
+  "driver": "NormalGG",
+  "input_sha256": "c92413229c0c50546912a6dae85c8cbe36d148e5a6bb96b9b4370600061b08e7",
+  "parameters": {
+    "nSteps": 1,
+    "FTime": 1,
+    "STime": 1,
+    "tRstrt": 1,
+    "nOMP": 1,
+    "dt": 1e-05,
+    "Restrt": "No",
+    "Nx": 32,
+    "Ny": 32,
+    "Nz": 32,
+    "Sigma_0_0": 0.25,
+    "Mu_0_0": 1e-08,
+    "SimTtl": "AlloyPhase experimental grain-growth",
+    "Phase_0": "ALPHA"
+  },
+  "dt_s": 1e-05,
+  "dt_policy": "fixed_template_or_user",
+  "steps": 1,
+  "threads": 1,
+  "phase_index": {
+    "0": "ALPHA"
+  },
+  "qualification": "Unvalidated external native driver; fixed upstream geometry/initialisation except explicit grid override. Calibrated kinetics and native convergence required.",
+  "handoff_sha256": "bee3a4b832cd60534c711f3a247b17a00865c9330be00f1e53e04efd1dc29f17",
+  "material_sha256": "987ad2f0a95136bc716ff485881b5d6fe776f267f355a348c27c9b728914eef7"
+}

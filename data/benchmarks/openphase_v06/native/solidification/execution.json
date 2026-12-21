@@ -1,0 +1,15 @@
+{
+  "status": "exited",
+  "executable": "SolidificationAlCu",
+  "executable_sha256": "d42b7412f4f727f6d9f68c02d8763853c124d6b8ec4d78fe437944e712a0d02c",
+  "source_revision_expected": "f201751168f55eb5bd9539aa925fb8d61e5c3649",
+  "binary_source_verified": false,
+  "returncode": 0,
+  "reported_stability_limits_s": {
+    "Diffusion": 8.33333e-05,
+    "Phase-field": 0.00130208
+  },
+  "dt_exceeds_reported_limit": false,
+  "stability_verified": false,
+  "verification_note": "Compiled locally from pinned source archive; hashes recorded, no installed binary distributed."
+}

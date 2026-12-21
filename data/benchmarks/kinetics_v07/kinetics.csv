@@ -1,0 +1,15 @@
+element_A,element_B,kind,phase_a,phase_b,x_min,x_max,T_min_K,T_max_K,prefactor_SI,Q_J_mol,sigma_ln_prefactor,sigma_Q_J_mol,rho,source
+Al,Cu,chemical_diffusion,ALPHA,,0,1,500,650,1e-07,60000,0.15,1500,-0.3,SYNTHETIC illustrative coefficient; NOT measured
+Al,Cu,chemical_diffusion,BETA,,0,1,500,650,1e-07,60000,0.15,1500,-0.3,SYNTHETIC illustrative coefficient; NOT measured
+Al,Cu,chemical_diffusion,LIQUID,,0,1,500,650,1e-07,60000,0.15,1500,-0.3,SYNTHETIC illustrative coefficient; NOT measured
+Al,Cu,interface_mobility,ALPHA,ALPHA,0,1,500,650,1e-08,40000,0.15,1500,-0.3,SYNTHETIC illustrative coefficient; NOT measured
+Al,Cu,interface_mobility,ALPHA,BETA,0,1,500,650,1e-08,40000,0.15,1500,-0.3,SYNTHETIC illustrative coefficient; NOT measured
+Al,Cu,interface_mobility,ALPHA,LIQUID,0,1,500,650,1e-08,40000,0.15,1500,-0.3,SYNTHETIC illustrative coefficient; NOT measured
+Al,Cu,interface_mobility,BETA,BETA,0,1,500,650,1e-08,40000,0.15,1500,-0.3,SYNTHETIC illustrative coefficient; NOT measured
+Al,Cu,interface_mobility,BETA,LIQUID,0,1,500,650,1e-08,40000,0.15,1500,-0.3,SYNTHETIC illustrative coefficient; NOT measured
+Al,Cu,interface_mobility,LIQUID,LIQUID,0,1,500,650,1e-08,40000,0.15,1500,-0.3,SYNTHETIC illustrative coefficient; NOT measured
+Ti,Ni,chemical_diffusion,B2,,0,1,740,800,1e-08,158000,0.15,1500,-0.3,SYNTHETIC illustrative coefficient; NOT measured
+Ti,Ni,chemical_diffusion,NI4TI3,,0,1,740,800,1e-08,158000,0.15,1500,-0.3,SYNTHETIC illustrative coefficient; NOT measured
+Ti,Ni,interface_mobility,B2,B2,0,1,740,800,1e-11,90000,0.15,1500,-0.3,SYNTHETIC illustrative coefficient; NOT measured
+Ti,Ni,interface_mobility,B2,NI4TI3,0,1,740,800,1e-11,90000,0.15,1500,-0.3,SYNTHETIC illustrative coefficient; NOT measured
+Ti,Ni,interface_mobility,NI4TI3,NI4TI3,0,1,740,800,1e-11,90000,0.15,1500,-0.3,SYNTHETIC illustrative coefficient; NOT measured

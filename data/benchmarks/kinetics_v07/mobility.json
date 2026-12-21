@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "method": "driven",
+    "acknowledged_tracking": true,
+    "elements": [
+      "Al",
+      "Cu"
+    ],
+    "phase_pair": [
+      "ALPHA",
+      "BETA"
+    ],
+    "x_B": 0.5,
+    "data_status": "synthetic",
+    "backend": {
+      "engine": "MACE",
+      "checkpoint_tensor_sha256": "SYNTHETIC_FIXTURE"
+    },
+    "run_sources": {
+      "550-0": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "550-1": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "550-2": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "550-3": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "550-4": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "550-5": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "575-0": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "575-1": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "575-2": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "575-3": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "575-4": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "575-5": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "600-0": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "600-1": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "600-2": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "600-3": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "600-4": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "600-5": "SYNTHETIC deterministic drift fixture, not a trajectory"
+    }
+  },
+  "assessment": {
+    "x_min": 0.45,
+    "x_max": 0.55,
+    "source": "Synthetic trace fixture; not a measured mobility"
+  }
+}

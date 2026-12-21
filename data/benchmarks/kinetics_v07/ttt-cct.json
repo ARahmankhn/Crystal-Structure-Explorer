@@ -1,0 +1,21 @@
+{
+  "elements": [
+    "Ti",
+    "Ni"
+  ],
+  "parent": "B2",
+  "product": "NI4TI3",
+  "bulk_x_B": 0.51,
+  "thresholds": [
+    0.01,
+    0.5,
+    0.99
+  ],
+  "rates": [
+    0.1,
+    1,
+    10
+  ],
+  "points": 41,
+  "draws": 100
+}

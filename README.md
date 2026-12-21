@@ -1,6 +1,10 @@
 # AlloyPhase | Crystal Structure Explorer
 
 A Streamlit materials laboratory developed from the Crystal Structure Explorer scaffold.
+Version 0.7 adds a generalized binary multiphase Gibbs-field pilot, scoped kinetic databases,
+MLIP trajectory acquisition and interface mobility fitting, precipitation/coarsening,
+CALPHAD-gated TTT/CCT and experimental rate holdout with conditional uncertainty.
+See [v0.7 kinetics documentation](docs/kinetics-v07.md) and the new Kinetics, TTT/CCT & UQ workspace.
 Version 0.5 adds automated pair-correlation SQS, restartable multi-model calculation
 campaigns, active-learning acquisition, classical MACE reference thermodynamic
 integration, Slurm/PBS job staging and a Gibbs-to-TDB prediction workflow. It

@@ -1,0 +1,2 @@
+T_K,K_m3_s,sigma_K_m3_s,role,source,predicted_K_m3_s,q025,q975,predictive_q025,predictive_q975,relative_error,within_predictive_interval
+673.15,1.56e-29,1.2e-30,validation,"Marquis & Seidman (2001), Acta Mater 49, Table 3; https://www.dunand.northwestern.edu/refs/files/Marquis-Nanoscale.pdf",1.9488996121493013e-29,1.6545150803672765e-29,2.2859419859535374e-29,1.5501980383920637e-29,2.435594358548913e-29,0.24929462317262893,True

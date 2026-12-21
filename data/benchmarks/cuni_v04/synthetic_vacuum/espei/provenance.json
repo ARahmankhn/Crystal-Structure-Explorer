@@ -1,0 +1,35 @@
+{
+  "fit_source_sha256": "e4bdd39183a2309ffe2a71e0654c58e88396333514c4af0f8e4f47d659f2c09c",
+  "symbols": [
+    "VV0012",
+    "VV0014"
+  ],
+  "iterations": 20,
+  "chains_per_parameter": 2,
+  "calibration_count": 2,
+  "prior_scale_eV_atom": 0.01,
+  "chain_std_deviation": 0.02,
+  "excluded_validation_count": 8,
+  "espei_version": "0.9.1",
+  "initial_coefficients_eV_atom": [
+    -4.100055522076341,
+    8.12299270136485e-05,
+    -5.729931659530954,
+    -7.942612119822163e-05,
+    0.01948980701293508,
+    0.00067509482697031,
+    0.0013903930585976616,
+    -0.0012063963764247536,
+    -3.9650058484502475,
+    -0.20008261108982772,
+    -5.548148789637594,
+    -0.20901518815961817,
+    0.04086158115417069,
+    -0.0010682879086081631,
+    -0.00030828872312628925,
+    0.001534852847744397
+  ],
+  "status": "executed",
+  "limitation": "ESPEI ZPF likelihood/default error model; reported measurement uncertainties are not automatically mapped to ESPEI weights. Inspect posterior mixing before interpretation.",
+  "optimized_tdb_sha256": "bd0cd1346b97ae0106d4034b79dbb3359584fd76531cd86957d9f9df9dce81f5"
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "alloyphase-multiphase-field-v7",
+  "thermodynamics": {
+    "database_sha256": "c2992c52b18ea8bdc72333370f52cc3cb9e9faddbdfdbd5b37f72b0c60900398",
+    "engine": "pycalphad 0.11.2",
+    "candidate_phases": [
+      "ALPHA",
+      "BETA",
+      "LIQUID"
+    ],
+    "excluded_compatible_phases": [],
+    "composition_range": [
+      0.0001,
+      0.9999
+    ],
+    "grid_points": 501,
+    "temperature_K": 550,
+    "pressure_Pa": 101325.0,
+    "basis": "J/mol atoms; common constant molar volume used in spatial model"
+  },
+  "kinetic_sha256": "ad6a09db793f7e6570363fc2c1ee85319ceb7b6ff55e3a89a50108e81f29790c",
+  "elements": [
+    "Al",
+    "Cu"
+  ],
+  "phases": [
+    "ALPHA",
+    "BETA",
+    "LIQUID"
+  ],
+  "bulk_x_B": 0.5,
+  "temperature_K": 550.0,
+  "cells": 72,
+  "dx_m": 5e-09,
+  "interface_width_m": 2.5e-08,
+  "gamma_J_m2": 0.1,
+  "molar_volume_m3_mol": 1e-05,
+  "dt_max_s": 1e-06,
+  "accepted_steps": 60,
+  "rejected_backtracks": 4,
+  "qualification": "Independent periodic 1D isothermal local-equilibrium diffuse-interface pilot; equal molar volumes/common isotropic gamma; seeded phases, not nucleation, elasticity or native OpenPhase."
+}

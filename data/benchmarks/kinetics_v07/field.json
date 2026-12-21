@@ -1,0 +1,24 @@
+{
+  "elements": [
+    "Al",
+    "Cu"
+  ],
+  "temperature_K": 550,
+  "phases": [
+    "ALPHA",
+    "BETA",
+    "LIQUID"
+  ],
+  "bulk_x_B": 0.5,
+  "seed_fractions": [
+    0.35,
+    0.35,
+    0.3
+  ],
+  "solver": {
+    "cells": 72,
+    "steps": 60,
+    "output_every": 10,
+    "dt_max_s": 1e-06
+  }
+}

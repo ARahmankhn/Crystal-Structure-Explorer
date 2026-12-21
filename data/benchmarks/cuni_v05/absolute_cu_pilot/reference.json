@@ -1,0 +1,37 @@
+{
+  "elements": [
+    "Cu",
+    "Ni"
+  ],
+  "phase": "FCC_A1",
+  "n_atoms": 32,
+  "n_B": 0,
+  "temperature_K": 300,
+  "ensemble": "NPT",
+  "pressure_bar": 1.01325,
+  "cell_A": null,
+  "normalized_cell_shape": [
+    [
+      1.0000000000000002,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0000000000000002,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0000000000000002
+    ]
+  ],
+  "swap_probability_nonzero": false,
+  "reference_model_id": "062a0fac860290e5f1d3e113a0e9b8fde27d611e26e05c80a08e38133191d373",
+  "source": "Calphy verified report SHA256 6268726506470a89b39c0351b097cfaf4f5eb82a16c3726244d8c052ffbb2e9d",
+  "partition_convention": "classical-ordered-finite-basin-pilot",
+  "compatible_classical_partition_function_acknowledged": true,
+  "free_energy_eV_atom": -3.573752825182561,
+  "sigma_eV_atom": 0.0008295463063523467
+}

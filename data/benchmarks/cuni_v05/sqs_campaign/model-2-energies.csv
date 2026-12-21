@@ -1,0 +1,6 @@
+task,candidate,prototype,status,n_atoms,x_B,energy_eV_atom,formation_eV_atom,above_hull_eV_atom,on_sampled_hull,reference_id
+2,FCC-0of27-SQS,FCC,pending_or_interrupted,27,0.0,,,,False,
+5,FCC-7of27-SQS,FCC,pending_or_interrupted,27,0.25925925925925924,,,,False,
+8,FCC-14of27-SQS,FCC,pending_or_interrupted,27,0.5185185185185185,,,,False,
+11,FCC-20of27-SQS,FCC,pending_or_interrupted,27,0.7407407407407407,,,,False,
+14,FCC-27of27-SQS,FCC,pending_or_interrupted,27,1.0,,,,False,

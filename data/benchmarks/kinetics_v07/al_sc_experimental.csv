@@ -1,0 +1,5 @@
+T_K,K_m3_s,sigma_K_m3_s,role,source
+573.15,2e-32,4e-33,train,"Marquis & Seidman (2001), Acta Mater 49, Table 3; https://www.dunand.northwestern.edu/refs/files/Marquis-Nanoscale.pdf"
+623.15,6.89e-31,1.1e-31,train,"Marquis & Seidman (2001), Acta Mater 49, Table 3; https://www.dunand.northwestern.edu/refs/files/Marquis-Nanoscale.pdf"
+673.15,1.56e-29,1.2e-30,validation,"Marquis & Seidman (2001), Acta Mater 49, Table 3; https://www.dunand.northwestern.edu/refs/files/Marquis-Nanoscale.pdf"
+723.15,3.19e-28,3.4e-29,train,"Marquis & Seidman (2001), Acta Mater 49, Table 3; https://www.dunand.northwestern.edu/refs/files/Marquis-Nanoscale.pdf"

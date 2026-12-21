@@ -1,0 +1,98 @@
+{
+  "schema": "alloyphase-ttt-cct-v7",
+  "thermodynamics": {
+    "engine": "pycalphad 0.11.2",
+    "database_sha256": "d241fbc9ebcd690cbf1bda16ac666ee733fb957a6ca47f00938f6e9d8db95a27",
+    "elements": [
+      "Ti",
+      "Ni"
+    ],
+    "pressure_Pa": 101325.0,
+    "phases": [
+      "B2",
+      "NI4TI3"
+    ],
+    "excluded_compatible_phases": [],
+    "temperature_K": [
+      760.0,
+      760.375,
+      760.75,
+      761.125,
+      761.5,
+      761.875,
+      762.25,
+      762.625,
+      763.0,
+      763.375,
+      763.75,
+      764.125,
+      764.5,
+      764.875,
+      765.25,
+      765.625,
+      766.0,
+      766.375,
+      766.75,
+      767.125,
+      767.5,
+      767.875,
+      768.25,
+      768.625,
+      769.0,
+      769.375,
+      769.75,
+      770.125,
+      770.5,
+      770.875,
+      771.25,
+      771.625,
+      772.0,
+      772.375,
+      772.75,
+      773.125,
+      773.5,
+      773.875,
+      774.25,
+      774.625,
+      775.0
+    ],
+    "atomic_fraction_B": [
+      0.51
+    ],
+    "pure_endpoint_approximation": 1e-09,
+    "mass_balance_tolerance": 2e-05,
+    "phase_fraction_cutoff": 1e-07
+  },
+  "parent": "B2",
+  "product": "NI4TI3",
+  "bulk_x_B": 0.51,
+  "model": {
+    "training_sha256": "0894349b7e4349ac0a785ee0f2c99301de8f8434bd7cae3099a61537f3780876",
+    "training_run_ids": [
+      "760-train",
+      "765-train",
+      "770-train",
+      "775-train"
+    ],
+    "training_rows": 16,
+    "n": 1.4999999999999998,
+    "tau_s": [
+      15.0,
+      4.999999999999999,
+      4.0,
+      12.0
+    ],
+    "qualification": "Single reaction, common exponent, interpolated log timescale, conditional covariance."
+  },
+  "draws": 100,
+  "requested_draws": 100,
+  "seed": 42,
+  "qualification": "Relative transformed fraction of a single calibrated reaction; CCT uses additive equivalent time with common n. No competing reactions, martensite, changing equilibrium cap or extrapolation.",
+  "validation": {
+    "rows": 16,
+    "rmse_fraction": 0.01973557825690803,
+    "bias_fraction": 0.018119683911891553,
+    "predictive_coverage": 1.0,
+    "qualification": "Conditional model-parameter and supplied measurement uncertainty; not model-form uncertainty."
+  }
+}

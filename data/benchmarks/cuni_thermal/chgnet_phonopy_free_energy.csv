@@ -1,0 +1,4 @@
+element_A,element_B,phase,x_B,temperature_K,free_energy_eV_atom,kind,pressure_bar,reference_id,method,static_energy_eV_atom,vibrational_helmholtz_eV_atom,entropy_J_mol_atom_K,heat_capacity_J_mol_atom_K,volume_A3_atom
+Cu,Ni,FCC-Cu,0.0,0.0,-4.063739023310021,helmholtz,,b0a85c9d5f82c95f6c8c8846c6cc8d98e705f3b4e97dcdfca60965dbc7ac8f0b,static+harmonic_phonopy,-4.083443641662598,0.01970461835257681,0.0,0.0,11.787970843627617
+Cu,Ni,FCC-Cu,0.0,300.0,-4.1412805560711785,helmholtz,,b0a85c9d5f82c95f6c8c8846c6cc8d98e705f3b4e97dcdfca60965dbc7ac8f0b,static+harmonic_phonopy,-4.083443641662598,-0.05783691440858094,44.14638079095324,24.34986729983433,11.787970843627617
+Cu,Ni,FCC-Cu,0.0,800.0,-4.442676296611765,helmholtz,,b0a85c9d5f82c95f6c8c8846c6cc8d98e705f3b4e97dcdfca60965dbc7ac8f0b,static+harmonic_phonopy,-4.083443641662598,-0.3592326549491676,68.3543577794752,24.858491534996688,11.787970843627617

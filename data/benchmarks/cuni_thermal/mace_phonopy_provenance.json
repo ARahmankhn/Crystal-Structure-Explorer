@@ -1,0 +1,29 @@
+{
+  "model": {
+    "engine": "MACE",
+    "model": "small",
+    "device": "cpu",
+    "ase_version": "3.30.0",
+    "package_version": "0.3.17",
+    "checkpoint_tensor_sha256": "3b29809866ad4e04f474011a955a73618a5f2c8a3ce66619fee216f1f495ac1c",
+    "dtype": "float64",
+    "dispersion": false,
+    "torch_version": "2.7.1+cpu"
+  },
+  "reference_id": "e9a4e647f070e0395638a34dbc7d60da6681d834670cd39270991069d4fcdf03",
+  "phonopy_version": "3.5.1",
+  "volume_A3_atom": 11.76147025,
+  "repeat": 2,
+  "mesh": [
+    8,
+    8,
+    8
+  ],
+  "displacement_A": 0.01,
+  "max_input_force_eV_A": 0.0,
+  "minimum_frequency_THz": 0.6286962712063247,
+  "excluded_mesh_modes_unweighted": 0,
+  "cutoff_frequency_THz": 0.01,
+  "imaginary_tolerance_THz": 0.1,
+  "limitation": "Fixed-volume harmonic approximation; no configurational, magnetic, electronic or anharmonic entropy."
+}

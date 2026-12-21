@@ -1,0 +1,58 @@
+{
+  "model": {
+    "engine": "MACE",
+    "model": "small",
+    "device": "cpu",
+    "ase_version": "3.30.0",
+    "package_version": "0.3.17",
+    "checkpoint_tensor_sha256": "3b29809866ad4e04f474011a955a73618a5f2c8a3ce66619fee216f1f495ac1c",
+    "dtype": "float64",
+    "dispersion": false,
+    "torch_version": "2.7.1+cpu"
+  },
+  "reference_id": "e9a4e647f070e0395638a34dbc7d60da6681d834670cd39270991069d4fcdf03",
+  "icet_version": "3.2",
+  "prototype": "FCC",
+  "parent_cell_A": [
+    [
+      0.0,
+      1.7825,
+      1.7825
+    ],
+    [
+      1.7825,
+      0.0,
+      1.7825
+    ],
+    [
+      1.7825,
+      1.7825,
+      0.0
+    ]
+  ],
+  "pair_cutoff_A": 2.646877458676544,
+  "training_sites": 27,
+  "n_training_samples": 16,
+  "holdout_indices": [
+    6,
+    5,
+    15
+  ],
+  "holdout_rmse_eV_atom": 0.003843058778557008,
+  "mc_sites": 64,
+  "burn_sweeps": 10,
+  "production_sweeps": 30,
+  "replicas": 2,
+  "beta_points_eV_inverse": [
+    0.0,
+    4.835215883979301,
+    9.6704317679586,
+    9.670431767958602,
+    14.505647651937903,
+    19.340863535917205,
+    24.176079419896507,
+    29.011295303875805
+  ],
+  "seed": 42,
+  "limitation": "Fixed lattice nearest-neighbor CE; no relaxation or vibrations. Replica SEM excludes fit, quadrature, size and equilibration bias. Validate convergence and extend cluster basis before scientific use."
+}

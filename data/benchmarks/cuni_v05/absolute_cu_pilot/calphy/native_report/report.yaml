@@ -1,0 +1,20 @@
+average:
+  density: 0.0834876951800718
+  spring_constant: '2.1462784955100163'
+  vol_atom: 11.979121542113518
+input:
+  concentration: '1.0'
+  element: Cu
+  lattice: structure.data
+  pressure: 1.01325
+  temperature: 300
+results:
+  com_correction: -0.012133663788291692
+  dissipation: -0.0016931563691072737
+  einstein_crystal: -0.0602881533987343
+  error: 0.0008295463063523467
+  free_energy: -3.573752825182561
+  pv: 7.575019355914537e-06
+  reference_system: -0.07242181718702599
+  unit: eV/atom
+  work: -3.501338583014891

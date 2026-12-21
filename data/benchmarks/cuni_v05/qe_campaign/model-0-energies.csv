@@ -1,0 +1,4 @@
+task,candidate,prototype,status,n_atoms,x_B,energy_eV_atom,formation_eV_atom,above_hull_eV_atom,on_sampled_hull,reference_id
+0,FCC-Cu,FCC,ok,1,0.0,-2897.194001353737,0.0,0.0,True,37b529aba08b362a4c8d71e57f0b0500e7217875dc5d13f62f18082424aad534
+1,FCC-Ni,FCC,ok,1,1.0,-5836.760084465599,0.0,0.0,True,37b529aba08b362a4c8d71e57f0b0500e7217875dc5d13f62f18082424aad534
+2,B2-CuNi,B2,ok,2,0.5,-4371.6307508535,-4.65370794383216,0.0,True,37b529aba08b362a4c8d71e57f0b0500e7217875dc5d13f62f18082424aad534

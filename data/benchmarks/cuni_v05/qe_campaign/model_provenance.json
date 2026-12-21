@@ -1,0 +1,64 @@
+{
+  "0": {
+    "ase_version": "3.30.0",
+    "device": "cpu",
+    "engine": "DFT (Quantum ESPRESSO)",
+    "initial_spin_polarization_fraction": {
+      "Cu": 0.0,
+      "Ni": 0.3
+    },
+    "input_data": {
+      "control": {
+        "calculation": "scf",
+        "disk_io": "none",
+        "outdir": "./scratch",
+        "prefix": "alloyphase",
+        "tprnfor": true,
+        "tstress": true
+      },
+      "electrons": {
+        "conv_thr": 1e-06,
+        "electron_maxstep": 200,
+        "mixing_beta": 0.3
+      },
+      "system": {
+        "degauss": 0.02,
+        "ecutrho": 520,
+        "ecutwfc": 80,
+        "input_dft": "PBE",
+        "nspin": 2,
+        "occupations": "smearing",
+        "smearing": "mv"
+      }
+    },
+    "kspacing_A_inverse": 0.45,
+    "model": "PBE",
+    "pseudopotential_xc_acknowledged_by_user": true,
+    "pseudopotentials": {
+      "Cu": {
+        "file": "Cu.pbe-dn-kjpaw_psl.1.0.0.UPF",
+        "sha256": "d5c3e400eec67b06b8ed9e96952798903d6b1ca4feaad2acaf36bd1d830f4e48",
+        "upf_header": {
+          "element": "Cu",
+          "functional": " SLA  PW   PBX  PBC",
+          "pseudo_type": "PAW",
+          "rho_cutoff": "2.358753521657e2",
+          "wfc_cutoff": "4.466409260079e1"
+        }
+      },
+      "Ni": {
+        "file": "Ni.pbe-spn-kjpaw_psl.1.0.0.UPF",
+        "sha256": "f06a3d4b3c29540dd0455c0e4dc99a7021cd5ba36458bc0e13ab9cd3a27efc5a",
+        "upf_header": {
+          "element": "Ni",
+          "functional": " SLA  PW   PBX  PBC",
+          "pseudo_type": "PAW",
+          "rho_cutoff": "4.758139515866e2",
+          "wfc_cutoff": "7.464262742512e1"
+        }
+      }
+    },
+    "qe_version": "6.7MaX",
+    "spin": true
+  }
+}

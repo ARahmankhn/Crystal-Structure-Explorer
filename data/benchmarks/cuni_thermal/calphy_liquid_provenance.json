@@ -1,0 +1,66 @@
+{
+  "element_A": "Cu",
+  "element_B": "Ni",
+  "phase": "LIQUID",
+  "x_B": 0.5,
+  "temperature_K": 2000,
+  "pressure_bar": 0.0,
+  "reference_phase": "liquid",
+  "n_atoms": 108,
+  "model": {
+    "engine": "LAMMPS/Calphy",
+    "potential_sha256": "6147066a4d27379a5e48b565a43da19ed4e8c98bb6c3dd5e84517b31df881fd3",
+    "pair_style": "eam/alloy",
+    "calphy_version": "2.3.1",
+    "convention": "classical absolute Gibbs, ordered solid basin or equilibrated liquid",
+    "lammps_version": "22 Jul 2025 - Update 4"
+  },
+  "reference_id": "ea5adcd00b1c5b8c031d8d246c285f3527e84c7c1ecd4f9d3656fd8c8002072a",
+  "potential_source_filename": "CuNi.eam.alloy",
+  "input": {
+    "mode": "fe",
+    "element": [
+      "Cu",
+      "Ni"
+    ],
+    "mass": [
+      63.546,
+      58.6934
+    ],
+    "lattice": "structure.data",
+    "file_format": "lammps-data",
+    "reference_phase": "liquid",
+    "temperature": 2000,
+    "pressure": 0.0,
+    "npt": true,
+    "repeat": [
+      1,
+      1,
+      1
+    ],
+    "pair_style": "eam/alloy",
+    "pair_coeff": "* * potential.eam Cu Ni",
+    "n_equilibration_steps": 3000,
+    "n_switching_steps": 6000,
+    "n_iterations": 2,
+    "md": {
+      "seed": 42,
+      "n_small_steps": 3000
+    },
+    "tolerance": {
+      "pressure": 1500.0,
+      "solid_fraction": 0.7,
+      "liquid_fraction": 0.1,
+      "dissipation": 0.05
+    },
+    "queue": {
+      "scheduler": "local",
+      "cores": 1
+    }
+  },
+  "limitation": "Solid Einstein-crystal reference samples a fixed occupational basin; no solid-solution configurational entropy. Liquid uses Calphy's classical absolute liquid reference. Potential transferability, phase identification and convergence require independent validation.",
+  "structure_data_sha256": "5a4a8166f7eae6e0efac839434775d00fcbadc5d3c8c0e8e91429edfe9386fea",
+  "input_yaml_sha256": "52a329172b9598af2d77d8078549a605622cc5f86c99cf5bf511871a337b5707",
+  "report_sha256": "e2315b8fba95059bc98bc7362d6022e2ad79111450d238d917370667039be30d",
+  "log_sha256": "61756a24cddc315c38fc9ec28a59989efaf094f3cd216177e91e8df70dc51ed8"
+}

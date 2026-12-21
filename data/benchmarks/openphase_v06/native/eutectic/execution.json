@@ -1,0 +1,12 @@
+{
+  "status": "exited",
+  "executable": "EutecticII",
+  "executable_sha256": "2f4912a8fbb4206ff145efc18b90370654e9791451269b5dfb3a8220e20d084d",
+  "source_revision_expected": "f201751168f55eb5bd9539aa925fb8d61e5c3649",
+  "binary_source_verified": false,
+  "returncode": 0,
+  "reported_stability_limits_s": {},
+  "dt_exceeds_reported_limit": false,
+  "stability_verified": false,
+  "verification_note": "Compiled locally from pinned source archive; hashes recorded, no installed binary distributed."
+}

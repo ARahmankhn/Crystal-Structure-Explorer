@@ -1,0 +1,64 @@
+{
+  "element_A": "Cu",
+  "element_B": "Ni",
+  "phase": "FCC_A1",
+  "x_B": 0.0,
+  "temperature_K": 300,
+  "pressure_bar": 1.01325,
+  "reference_phase": "solid",
+  "n_atoms": 32,
+  "model": {
+    "engine": "LAMMPS/Calphy",
+    "potential_sha256": "6147066a4d27379a5e48b565a43da19ed4e8c98bb6c3dd5e84517b31df881fd3",
+    "pair_style": "eam/alloy",
+    "calphy_version": "2.3.1",
+    "convention": "classical absolute Gibbs, ordered solid basin or equilibrated liquid",
+    "lammps_version": "22 Jul 2025 - Update 4"
+  },
+  "reference_id": "ea5adcd00b1c5b8c031d8d246c285f3527e84c7c1ecd4f9d3656fd8c8002072a",
+  "potential_source_filename": "CuNi.eam.alloy",
+  "input": {
+    "mode": "fe",
+    "element": [
+      "Cu"
+    ],
+    "mass": [
+      63.546
+    ],
+    "lattice": "structure.data",
+    "file_format": "lammps-data",
+    "reference_phase": "solid",
+    "temperature": 300,
+    "pressure": 1.01325,
+    "npt": true,
+    "repeat": [
+      1,
+      1,
+      1
+    ],
+    "pair_style": "eam/alloy",
+    "pair_coeff": "* * potential.eam Cu",
+    "n_equilibration_steps": 2000,
+    "n_switching_steps": 4000,
+    "n_iterations": 2,
+    "md": {
+      "seed": 42,
+      "n_small_steps": 2000
+    },
+    "tolerance": {
+      "pressure": 1500.0,
+      "solid_fraction": 0.7,
+      "liquid_fraction": 0.1,
+      "dissipation": 0.05
+    },
+    "queue": {
+      "scheduler": "local",
+      "cores": 1
+    }
+  },
+  "structure_data_sha256": "2834105f68bffded86c9402ef4ac934a6d54a9437d9e60f2e7530abc31e5430b",
+  "input_yaml_sha256": "ea84692f9d244bd8800ee1e417349c74665bfe9b0a62829a351076dcec190f91",
+  "limitation": "Solid Einstein-crystal reference samples a fixed occupational basin; no solid-solution configurational entropy. Liquid uses Calphy's classical absolute liquid reference. Potential transferability, phase identification and convergence require independent validation.",
+  "report_sha256": "6268726506470a89b39c0351b097cfaf4f5eb82a16c3726244d8c052ffbb2e9d",
+  "log_sha256": "09be2b7415e578148ef5d7c050765d93e88390cb35c56dbaed02a8f89599c9f0"
+}

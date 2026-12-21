@@ -1,0 +1,3 @@
+-r requirements.txt
+torch==2.7.1
+mace-torch==0.3.17

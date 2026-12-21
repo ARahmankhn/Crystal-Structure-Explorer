@@ -1,0 +1,25 @@
+{
+  "schema": "alloyphase-interface-md-v7",
+  "backend": {
+    "engine": "MACE",
+    "model": "small",
+    "device": "cpu",
+    "ase_version": "3.30.0",
+    "package_version": "0.3.17",
+    "checkpoint_tensor_sha256": "3b29809866ad4e04f474011a955a73618a5f2c8a3ce66619fee216f1f495ac1c",
+    "dtype": "float64",
+    "dispersion": false,
+    "torch_version": "2.7.1+cpu"
+  },
+  "elements": [
+    "Cu"
+  ],
+  "T_K": 500,
+  "steps": 3,
+  "dt_fs": 1.0,
+  "sample_every": 1,
+  "seed": 42,
+  "structure_sha256": "3ce1f6ebbc4ad8d4035162d0e91a05309a445039f8f8a159b2f0383b04ef726a",
+  "trajectory_sha256": "c570e18e1abb825d9f349ebbe1b879a1b603079e44d1f5d10fa5d23a5b23f62a",
+  "qualification": "Fixed-cell unbiased MLIP MD. A calibrated structural classifier/dividing surface and independent long replicates are needed; this is not a mobility measurement."
+}

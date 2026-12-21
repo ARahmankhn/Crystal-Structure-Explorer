@@ -1,0 +1,41 @@
+{
+  "schema": "alloyphase-population-v7",
+  "thermodynamics": {
+    "elements": [
+      "Ti",
+      "Ni"
+    ],
+    "matrix": "B2",
+    "precipitate": "NI4TI3",
+    "T_K": 773,
+    "pressure_Pa": 101325.0,
+    "bulk_x_B": 0.503,
+    "matrix_x_eq": 0.4988060913735098,
+    "precipitate_x_eq": 0.5714285714285714,
+    "matrix_gpp_J_mol": 25708.58059533388,
+    "included_phases": [
+      "B2",
+      "NI4TI3"
+    ],
+    "database_sha256": "d241fbc9ebcd690cbf1bda16ac666ee733fb957a6ca47f00938f6e9d8db95a27",
+    "qualification": "CALPHAD equilibrium endpoints and local matrix curvature; fixed precipitate composition approximation."
+  },
+  "kinetic_sha256": "ad6a09db793f7e6570363fc2c1ee85319ceb7b6ff55e3a89a50108e81f29790c",
+  "gamma_J_m2": 0.005,
+  "molar_volume_m3_mol": 6e-06,
+  "radius_cutoff_m": 1e-09,
+  "nucleation_prefactor_m3_s": 0.0,
+  "lsw_K_m3_s": 4.1426440178058335e-29,
+  "substeps": 73,
+  "qualification": "Dilute isothermal spherical mean-field model, fixed precipitate composition and local curvature. No elastic interaction, coalescence, morphology, multicomponent diffusion or calibrated nucleation rate.",
+  "coarsening_UQ": {
+    "nominal_K_m3_s": 4.1426440178058335e-29,
+    "q025": 1.7472811168851334e-29,
+    "median": 4.115791842283601e-29,
+    "q975": 8.558214822293176e-29,
+    "valid_draws": 100,
+    "requested_draws": 100,
+    "seed": 42,
+    "qualification": "Conditional independent gamma/curvature and correlated kinetic parameter draws; no model-form or full CALPHAD uncertainty."
+  }
+}

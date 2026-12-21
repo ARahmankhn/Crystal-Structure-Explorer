@@ -1,0 +1,13 @@
+{
+  "status": "exited",
+  "executable": "PrecipitationNiTi",
+  "executable_sha256": "93c9601bb271a47376f6be29b621130c4f064bed3ca46100df7dff27a1e8af5c",
+  "source_revision_expected": "f201751168f55eb5bd9539aa925fb8d61e5c3649",
+  "binary_source_verified": false,
+  "returncode": 0,
+  "reported_stability_limits_s": {},
+  "effective_dt_s": 4.26667,
+  "dt_exceeds_reported_limit": false,
+  "stability_verified": false,
+  "verification_note": "Compiled locally from pinned source archive; hashes recorded, no installed binary distributed."
+}

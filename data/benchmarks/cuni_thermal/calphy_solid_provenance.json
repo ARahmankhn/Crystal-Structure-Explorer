@@ -1,0 +1,64 @@
+{
+  "element_A": "Cu",
+  "element_B": "Ni",
+  "phase": "FCC-Cu",
+  "x_B": 0.0,
+  "temperature_K": 300,
+  "pressure_bar": 0.0,
+  "reference_phase": "solid",
+  "n_atoms": 108,
+  "model": {
+    "engine": "LAMMPS/Calphy",
+    "potential_sha256": "6147066a4d27379a5e48b565a43da19ed4e8c98bb6c3dd5e84517b31df881fd3",
+    "pair_style": "eam/alloy",
+    "calphy_version": "2.3.1",
+    "convention": "classical absolute Gibbs, ordered solid basin or equilibrated liquid",
+    "lammps_version": "22 Jul 2025 - Update 4"
+  },
+  "reference_id": "ea5adcd00b1c5b8c031d8d246c285f3527e84c7c1ecd4f9d3656fd8c8002072a",
+  "potential_source_filename": "CuNi.eam.alloy",
+  "input": {
+    "mode": "fe",
+    "element": [
+      "Cu"
+    ],
+    "mass": [
+      63.546
+    ],
+    "lattice": "structure.data",
+    "file_format": "lammps-data",
+    "reference_phase": "solid",
+    "temperature": 300,
+    "pressure": 0.0,
+    "npt": true,
+    "repeat": [
+      1,
+      1,
+      1
+    ],
+    "pair_style": "eam/alloy",
+    "pair_coeff": "* * potential.eam Cu",
+    "n_equilibration_steps": 2000,
+    "n_switching_steps": 4000,
+    "n_iterations": 2,
+    "md": {
+      "seed": 42,
+      "n_small_steps": 2000
+    },
+    "tolerance": {
+      "pressure": 1000.0,
+      "solid_fraction": 0.7,
+      "liquid_fraction": 0.1,
+      "dissipation": 0.05
+    },
+    "queue": {
+      "scheduler": "local",
+      "cores": 1
+    }
+  },
+  "limitation": "Solid Einstein-crystal reference samples a fixed occupational basin; no solid-solution configurational entropy. Liquid uses Calphy's classical absolute liquid reference. Potential transferability, phase identification and convergence require independent validation.",
+  "structure_data_sha256": "bd8e511181e6a35eebfb7d726683fcda448fd0e68a6ecd2d2cb43a800b65993f",
+  "input_yaml_sha256": "ec34df4c28dee6c0eddd8b0c31a0e3e8dccd036183fd0a68c10743e1a54d57d9",
+  "report_sha256": "99c280d707dc23d983316c0de16ffff72e3d444519b07faaf369703102c21960",
+  "log_sha256": "53f62e2edb7bcd1a65c63fca94ba7416316edc33a05d9579791cc2e6b7343b54"
+}

@@ -1,0 +1,64 @@
+{
+  "model": {
+    "engine": "MACE",
+    "model": "small",
+    "device": "cpu",
+    "ase_version": "3.30.0",
+    "package_version": "0.3.17",
+    "checkpoint_tensor_sha256": "3b29809866ad4e04f474011a955a73618a5f2c8a3ce66619fee216f1f495ac1c",
+    "dtype": "float64",
+    "dispersion": false,
+    "torch_version": "2.7.1+cpu"
+  },
+  "reference_id": "e9a4e647f070e0395638a34dbc7d60da6681d834670cd39270991069d4fcdf03",
+  "pressure_bar": 1.01325,
+  "volume_factors": [
+    0.92,
+    0.96,
+    1.0,
+    1.04,
+    1.08,
+    1.12,
+    1.16
+  ],
+  "phonon_runs": [
+    {
+      "volume_factor": 0.92,
+      "phonon_run": "91f82882047b45d59888dfc48fcc77c8",
+      "minimum_frequency_THz": 0.7223359889756727
+    },
+    {
+      "volume_factor": 0.96,
+      "phonon_run": "f000548e111144178afc2ea4c9ce13a0",
+      "minimum_frequency_THz": 0.6713624531718354
+    },
+    {
+      "volume_factor": 1.0,
+      "phonon_run": "526348f648e24f878377f3efdbb3472d",
+      "minimum_frequency_THz": 0.6286962712063247
+    },
+    {
+      "volume_factor": 1.04,
+      "phonon_run": "17f6e6dd577a43908c950a5eb0fe92c1",
+      "minimum_frequency_THz": 0.5931529918278674
+    },
+    {
+      "volume_factor": 1.08,
+      "phonon_run": "6695c6bfbca043d49543d2421efbe780",
+      "minimum_frequency_THz": 0.5631321943806711
+    },
+    {
+      "volume_factor": 1.12,
+      "phonon_run": "53ab175995e14c9d8cf9a657b072064e",
+      "minimum_frequency_THz": 0.5368074056297834
+    },
+    {
+      "volume_factor": 1.16,
+      "phonon_run": "e1cda08c986e48abac0b9a2c53437ddd",
+      "minimum_frequency_THz": 0.5123717522112636
+    }
+  ],
+  "fit": "local convex cubic F(V)+PV; no volume extrapolation",
+  "relax_internal_positions": true,
+  "limitation": "Isotropic QHA for ordered solids only. No configurational, electronic, magnetic or explicit anharmonic free energy; inspect volume-fit residuals, stability and convergence. No pressure-dependent cell-shape relaxation."
+}

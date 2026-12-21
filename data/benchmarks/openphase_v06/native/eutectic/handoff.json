@@ -1,0 +1,98 @@
+{
+  "schema": "alloyphase-phasefield-coupling-v6",
+  "mode": "eutectic",
+  "elements": [
+    "Al",
+    "Cu"
+  ],
+  "phase_index": {
+    "0": "LIQUID",
+    "1": "ALPHA",
+    "2": "BETA"
+  },
+  "all_equilibrium_phases": [
+    "ALPHA",
+    "BETA",
+    "LIQUID"
+  ],
+  "database_sha256": "c2992c52b18ea8bdc72333370f52cc3cb9e9faddbdfdbd5b37f72b0c60900398",
+  "pressure_Pa": 101325.0,
+  "temperature_range_K": [
+    550.0,
+    555.0
+  ],
+  "engine": "pycalphad 0.11.2",
+  "composition_basis": "atomic fraction B",
+  "qualification": "Candidate-dependent local equilibrium model; not a calibrated kinetic prediction.",
+  "pairs": {
+    "0_1": {
+      "Cs": 0.01987296824801177,
+      "Ts": 827.8471297504957,
+      "ML_i_j": -539.3774423302071,
+      "ML_j_i": -132555.13537551175,
+      "first": {
+        "T_ref_K": 552.5,
+        "x_ref": 0.5303635971496337,
+        "dx_dT": -0.0018539892875011994,
+        "max_abs_x_error": 1.5451984721748246e-06
+      },
+      "second": {
+        "T_ref_K": 552.5,
+        "x_ref": 0.021950195425747786,
+        "dx_dT": -7.544030619161814e-06,
+        "max_abs_x_error": 9.597695763141623e-07
+      }
+    },
+    "0_2": {
+      "Cs": 0.9801270317519993,
+      "Ts": 827.8471297504999,
+      "ML_i_j": 539.3774423302035,
+      "ML_j_i": 132555.13537479288,
+      "first": {
+        "T_ref_K": 552.5,
+        "x_ref": 0.46963640285036623,
+        "dx_dT": 0.001853989287501212,
+        "max_abs_x_error": 1.5451984725078916e-06
+      },
+      "second": {
+        "T_ref_K": 552.5,
+        "x_ref": 0.978049804574252,
+        "dx_dT": 7.5440306192027275e-06,
+        "max_abs_x_error": 9.597695767027403e-07
+      }
+    },
+    "1_2": {
+      "Cs": 0.5000000000000362,
+      "Ts": 4098.597834835318,
+      "ML_i_j": 7379.817245350918,
+      "ML_j_i": -7379.817245352031,
+      "first": {
+        "T_ref_K": 552.5,
+        "x_ref": 0.01948703918528676,
+        "dx_dT": 0.00013550471058480107,
+        "max_abs_x_error": 7.525732363990179e-07
+      },
+      "second": {
+        "T_ref_K": 552.5,
+        "x_ref": 0.9805129608147131,
+        "dx_dT": -0.00013550471058478063,
+        "max_abs_x_error": 7.525732362845261e-07
+      }
+    }
+  },
+  "invariant": {
+    "temperature_K": 568.8185372149079,
+    "x_B_liquid": 0.5,
+    "x_B_alpha": 0.021754372131649248,
+    "x_B_beta": 0.9782456278683509,
+    "bracket_K": [
+      560.0,
+      575.0
+    ]
+  },
+  "bulk_x_B": 0.5,
+  "limitations": [
+    "Pair-only metastable liquid-solid ties below invariant; three linearised phase pairs, not full Gibbs functional.",
+    "Isothermal local pilot with prescribed initial seed geometry; no general eutectic nucleation or morphology validation."
+  ]
+}

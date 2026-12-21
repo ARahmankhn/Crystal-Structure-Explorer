@@ -1,0 +1,48 @@
+{
+  "schema": "alloyphase-mlip-material-v1",
+  "quantity": "static_interface_excess_J_m2",
+  "elements": [
+    "Cu"
+  ],
+  "phase_pair": [
+    "FCC_A1",
+    "FCC_A1"
+  ],
+  "value": 0.0026223953944878677,
+  "area_A2": 13.249600000000001,
+  "interface_count": 2,
+  "normal_cell_axis": 2,
+  "energies_eV": [
+    -32.643516540527344,
+    -32.64785385131836
+  ],
+  "max_forces_eV_A": [
+    0.19056443870067596,
+    8.085038416538737e-07
+  ],
+  "reference_species_counts": [
+    {
+      "Cu": 8
+    }
+  ],
+  "species_counts": {
+    "Cu": 8
+  },
+  "relaxed_fixed_cell": false,
+  "force_threshold_eV_A": 0.05,
+  "force_converged": false,
+  "backend": {
+    "engine": "CHGNet",
+    "model": "0.3.0",
+    "device": "cpu",
+    "ase_version": "3.30.0",
+    "package_version": "0.4.2",
+    "checkpoint_tensor_sha256": "27f12f6d42174d159bb65eb013a6400b643dce65634a8b95a3e3bd0b7ffb20c4",
+    "torch_version": "2.7.1+cpu"
+  },
+  "structure_sha256": [
+    "6b80c833e02583b712f457c8543c98ee05aa79717760536f021b58ffec0942cc",
+    "e5dd0e3dbe9be2d8e7f3aec709ab468b6b94669910b6ab1f8f0a580a52680808"
+  ],
+  "limitation": "Static potential-energy excess of the supplied structures; not a finite-temperature interface free energy. Verify equivalent interfaces, coherency, supercell convergence and physical applicability."
+}

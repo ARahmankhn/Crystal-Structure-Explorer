@@ -1,0 +1,2 @@
+element_A,element_B,kind,phase_a,phase_b,x_min,x_max,T_min_K,T_max_K,prefactor_SI,Q_J_mol,sigma_ln_prefactor,sigma_Q_J_mol,rho,source
+Al,Cu,interface_mobility,ALPHA,BETA,0.45,0.55,550.0,600.0,9.997458099480194e-08,50000.00000092152,0.2706894566431515,1292.8889222138585,0.9993313156779601,SYNTHETIC fixture; Synthetic trace fixture; not a measured mobility

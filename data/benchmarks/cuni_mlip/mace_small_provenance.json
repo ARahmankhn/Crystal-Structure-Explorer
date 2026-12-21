@@ -1,0 +1,56 @@
+{
+  "run_id": "394883362ef844f8b27cbaebe395d38d",
+  "elements": [
+    "Cu",
+    "Ni"
+  ],
+  "model": {
+    "engine": "MACE",
+    "model": "small",
+    "device": "cpu",
+    "ase_version": "3.30.0",
+    "package_version": "0.3.17",
+    "checkpoint_tensor_sha256": "3b29809866ad4e04f474011a955a73618a5f2c8a3ce66619fee216f1f495ac1c",
+    "dtype": "float64",
+    "dispersion": false,
+    "torch_version": "2.7.1+cpu"
+  },
+  "model_settings": {
+    "engine": "MACE",
+    "model": "small",
+    "device": "cpu",
+    "ecutwfc_Ry": 60.0,
+    "ecutrho_Ry": 480.0,
+    "kspacing": 0.18,
+    "degauss_Ry": 0.02,
+    "conv_thr_Ry": 1e-08,
+    "spin": false,
+    "spin_A": 0.0,
+    "spin_B": 0.0,
+    "pseudopotentials_acknowledged": false
+  },
+  "relaxation": {
+    "mode": "cell+positions",
+    "fmax_eV_A": 0.05,
+    "stress_tol_eV_A3": 0.01,
+    "max_steps": 120
+  },
+  "reference_states": {
+    "A": {
+      "candidate": "FCC-Cu",
+      "energy_eV_atom": -4.090393909549143
+    },
+    "B": {
+      "candidate": "FCC-Ni",
+      "energy_eV_atom": -5.7323489858204875
+    }
+  },
+  "all_candidates_eligible": true,
+  "hull_classification": "sampled candidate set only",
+  "energy_units": "eV/atom; independent model reference",
+  "temperature_K": 0,
+  "pressure_assumption": "nominal zero external pressure only for cell+positions",
+  "candidate_count": 3,
+  "eligible_count": 3,
+  "calculation_scope": "electronic potential-energy screening; no entropy or zero-point vibrational correction"
+}

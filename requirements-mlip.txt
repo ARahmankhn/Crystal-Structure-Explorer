@@ -1,0 +1,2 @@
+-r requirements-mace.txt
+-r requirements-chgnet.txt

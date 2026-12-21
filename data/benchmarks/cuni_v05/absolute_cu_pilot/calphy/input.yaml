@@ -1,0 +1,32 @@
+calculations:
+- mode: fe
+  element:
+  - Cu
+  mass:
+  - 63.546
+  lattice: structure.data
+  file_format: lammps-data
+  reference_phase: solid
+  temperature: 300
+  pressure: 1.01325
+  npt: true
+  repeat:
+  - 1
+  - 1
+  - 1
+  pair_style: eam/alloy
+  pair_coeff: '* * potential.eam Cu'
+  n_equilibration_steps: 2000
+  n_switching_steps: 4000
+  n_iterations: 2
+  md:
+    seed: 42
+    n_small_steps: 2000
+  tolerance:
+    pressure: 1500.0
+    solid_fraction: 0.7
+    liquid_fraction: 0.1
+    dissipation: 0.05
+  queue:
+    scheduler: local
+    cores: 1

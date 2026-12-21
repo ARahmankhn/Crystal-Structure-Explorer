@@ -1,0 +1,11 @@
+{
+  "prefactor_m3_s": 5.183539842706331e-12,
+  "activation_J_mol": 224558.99056078546,
+  "calibration_rows": 3,
+  "validation_rows": 1,
+  "relative_rmse": 0.24929462317262893,
+  "predictive_coverage": 1.0,
+  "draws": 4000,
+  "seed": 42,
+  "qualification": "Empirical Arrhenius interpolation of measured coarsening rates. Reported \u00b1 treated as Gaussian 1sigma conditionally; no CALPHAD population-model validation or generalisation beyond this alloy."
+}

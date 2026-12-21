@@ -1,0 +1,24 @@
+system:
+  phase_models: phase_models.json
+  datasets: datasets
+output:
+  output_db: optimized.tdb
+  tracefile: trace.npy
+  probfile: lnprob.npy
+  logfile: mcmc.log
+  verbosity: 1
+mcmc:
+  input_db: initial.tdb
+  iterations: 20
+  save_interval: 1
+  scheduler: null
+  chains_per_parameter: 2
+  chain_std_deviation: 0.02
+  symbols:
+  - VV0012
+  - VV0014
+  deterministic: true
+  prior:
+    name: normal
+    loc_identity: 1.0
+    scale_absolute: 964.8533212330001

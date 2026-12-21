@@ -1,0 +1,19 @@
+average:
+  density: 0.07400140395400681
+  vol_atom: 13.514832357605231
+input:
+  concentration: 0.5 0.5
+  element: Cu Ni
+  lattice: structure.data
+  pressure: 0.0
+  temperature: 2000
+results:
+  com_correction: 0.0
+  dissipation: 0.002108110694657439
+  einstein_crystal: 0.0
+  error: 0.0007350426039653967
+  free_energy: -5.266942946401196
+  pv: 0.0
+  reference_system: 3.0750087775134287
+  unit: eV/atom
+  work: 6.052014469058262

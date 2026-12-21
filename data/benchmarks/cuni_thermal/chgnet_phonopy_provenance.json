@@ -1,0 +1,27 @@
+{
+  "model": {
+    "engine": "CHGNet",
+    "model": "0.3.0",
+    "device": "cpu",
+    "ase_version": "3.30.0",
+    "package_version": "0.4.2",
+    "checkpoint_tensor_sha256": "27f12f6d42174d159bb65eb013a6400b643dce65634a8b95a3e3bd0b7ffb20c4",
+    "torch_version": "2.7.1+cpu"
+  },
+  "reference_id": "b0a85c9d5f82c95f6c8c8846c6cc8d98e705f3b4e97dcdfca60965dbc7ac8f0b",
+  "phonopy_version": "3.5.1",
+  "volume_A3_atom": 11.787970843627617,
+  "repeat": 2,
+  "mesh": [
+    8,
+    8,
+    8
+  ],
+  "displacement_A": 0.01,
+  "max_input_force_eV_A": 0.0,
+  "minimum_frequency_THz": 0.32071131950721743,
+  "excluded_mesh_modes_unweighted": 0,
+  "cutoff_frequency_THz": 0.01,
+  "imaginary_tolerance_THz": 0.1,
+  "limitation": "Fixed-volume harmonic approximation; no configurational, magnetic, electronic or anharmonic entropy."
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "alloyphase-phasefield-coupling-v6",
+  "mode": "precipitation",
+  "elements": [
+    "Ti",
+    "Ni"
+  ],
+  "phase_index": {
+    "0": "B2",
+    "1": "NI4TI3"
+  },
+  "all_equilibrium_phases": [
+    "B2",
+    "NI4TI3"
+  ],
+  "database_sha256": "d241fbc9ebcd690cbf1bda16ac666ee733fb957a6ca47f00938f6e9d8db95a27",
+  "pressure_Pa": 101325.0,
+  "temperature_range_K": [
+    770.0,
+    775.0
+  ],
+  "engine": "pycalphad 0.11.2",
+  "composition_basis": "atomic fraction B",
+  "qualification": "Candidate-dependent local equilibrium model; not a calibrated kinetic prediction.",
+  "pairs": {
+    "0_1": {
+      "Cs": 0.5714285714285714,
+      "Ts": 796.8378135422071,
+      "ML_i_j": 328.9393790594298,
+      "ML_j_i": 0.0,
+      "first": {
+        "T_ref_K": 772.5,
+        "x_ref": 0.4974398212467029,
+        "dx_dT": 0.0030400738362776837,
+        "max_abs_x_error": 0.00021286207775328414
+      },
+      "second": {
+        "T_ref_K": 772.5,
+        "x_ref": 0.5714285714285714,
+        "dx_dT": 0.0,
+        "max_abs_x_error": 0.0
+      }
+    }
+  },
+  "bulk_x_B": 0.51,
+  "stoichiometric_x_B": 0.5714285714285714,
+  "limitations": [
+    "NiTi-specific elastic/variant and nucleation model, not arbitrary precipitate chemistry.",
+    "Linear solvus and explicit entropy contrast; does not directly evaluate CALPHAD driving force at every voxel."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "alloyphase-interface-mobility-v7",
+  "metadata": {
+    "method": "driven",
+    "acknowledged_tracking": true,
+    "elements": [
+      "Al",
+      "Cu"
+    ],
+    "phase_pair": [
+      "ALPHA",
+      "BETA"
+    ],
+    "x_B": 0.5,
+    "data_status": "synthetic",
+    "backend": {
+      "engine": "MACE",
+      "checkpoint_tensor_sha256": "SYNTHETIC_FIXTURE"
+    },
+    "run_sources": {
+      "550-0": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "550-1": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "550-2": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "550-3": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "550-4": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "550-5": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "575-0": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "575-1": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "575-2": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "575-3": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "575-4": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "575-5": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "600-0": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "600-1": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "600-2": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "600-3": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "600-4": "SYNTHETIC deterministic drift fixture, not a trajectory",
+      "600-5": "SYNTHETIC deterministic drift fixture, not a trajectory"
+    }
+  },
+  "method": "driven",
+  "input_sha256": "561e284462d2baf595d64a08bd51adb9f57961c95b2ad818c00c5b5c4152c950",
+  "bootstrap": 500,
+  "seed": 42,
+  "qualification": "Conditional interface-tracking, model and independent-replicate estimates; finite-size, driving bias, structural classifier and convergence must be validated."
+}

@@ -12,7 +12,10 @@ from components.kinetics import render_kinetics
 
 st.set_page_config(page_title="AlloyPhase | Materials Laboratory",page_icon="⚛",layout="wide")
 page = render_sidebar()
-if page == "Binary phase diagrams":
+if page == "Research projects":
+    from components.projects import render_projects
+    render_projects()
+elif page == "Binary phase diagrams":
     render_binary()
 elif page == "Crystal structures":
     display_results()

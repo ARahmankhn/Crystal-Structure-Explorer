@@ -1,4 +1,25 @@
-# AlloyPhase | Crystal Structure Explorer
+# AlloyPhase | Computational materials laboratory
+
+## Launch the local platform
+
+Use Python 3.12 and install the base environment as described below, or run
+`docker compose up --build` from this directory and open http://localhost:8501.
+The container binds to the local machine and keeps results in the research volume.
+Optional engines require additional dependencies and operator configuration.
+
+Start in **Binary phase diagrams** and run the educational Cu–Ni example.
+Open **Research projects** to save the latest equilibrium or kinetics result
+with a project name and notes. Return to download a verified ZIP containing
+the inputs and output tables. SQLite stores archives under runs/library.
+Back up the runs directory while the app is stopped. All sessions share this
+library. Keep the service private. There is no user authentication or tenant isolation.
+
+To create a standalone private snapshot from the platform branch, sign into
+GitHub CLI as ARahmankhn, configure Git author details and run
+`python publish_private.py` from the cloned branch. It publishes the committed
+HEAD tree to a new private AlloyPhase repository and leaves the original
+repository unchanged. Local run data and uncommitted changes are excluded.
+
 
 A Streamlit materials laboratory developed from the Crystal Structure Explorer scaffold.
 Version 0.7 adds a generalized binary multiphase Gibbs-field pilot, scoped kinetic databases,

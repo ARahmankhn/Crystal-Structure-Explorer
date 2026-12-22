@@ -121,6 +121,7 @@ def render_binary():
             result.provenance.update({"database_filename":filename,
                     "model_status":"educational ideal solution, not assessed" if demo else "user supplied, unvalidated"})
             st.session_state.binary_result = result
+            st.session_state.project_tdb = raw
             st.session_state.binary_identity = (database_id,a,b)
         except Exception as exc:
             st.error(f"Equilibrium calculation failed: {exc}")
